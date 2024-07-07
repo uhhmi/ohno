@@ -101,3 +101,4 @@ class UpdateForm(forms.ModelForm):
                 count += 1
             return potential_slug
         return self.cleaned_data['slug']
+    

@@ -1,4 +1,5 @@
 {% load static %}
+{% load widget_tweaks %}
 
 <!DOCTYPE html>
 <html lang="en">
@@ -37,22 +38,20 @@
                 Ingresar
             </h1>      
           
-            
-
                 <form action="" method="POST" class="main-bg__registerForm">
 
                     {% csrf_token %}
                         
-                    {% if messages %}
-                        {% for message in messages %}
+                    {% if form.errors %}
+                        {% for error in form.errors %}
                                 <strong class='main-bg__errorsMessages'>
-                                    {{message}}
+                                    {{error}}
                                 </strong> 
                         {% endfor %}
                     {% endif %}
 
-                    <input type="text" placeholder="Usuario" class= 'main-bg__input userHand' name="username" required>
-                    <input type="password" placeholder="Contraseña" class='main-bg__input pass1Hand' name="password" required>
+                    {{form.username|add_class:'main-bg__input userHand'|attr:'placeholder:Username'}}
+                    {{form.password|add_class:'main-bg__input pass1Hand'|attr:'placeholder:Password'}}
                     <div class="main-bg--login__checkCon"> <strong>Recordar</strong><input type="checkbox"> <a href="{% url 'register'%}"><italic>Registrate</italic></a></div>
                     <input type="submit" class="main-bg__input--submit" value="Log in">
                

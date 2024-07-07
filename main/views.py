@@ -68,7 +68,7 @@ class RegisterManagerView(CreateView):
         return super().get_success_url()
 
 class LoginManagerView(LoginView):
-
+    
     template_name = 'LoginON.html'
     success_url = '/home/'
 
