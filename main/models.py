@@ -1,0 +1,27 @@
+import os
+from django.db import models
+from django.contrib.auth.models import AbstractUser
+from .pathfinders import users_profile_pic_path
+from django.utils.text import slugify
+
+
+class User(AbstractUser):
+
+    username = models.CharField(max_length=50, unique=True)
+    profile_image = models.ImageField(null=True, blank=True, upload_to=users_profile_pic_path)
+    email = models.EmailField(unique=True)
+    slug = models.SlugField(unique=True,blank=True)
+
+
+    def save_slug(self, *args, **kwargs):
+        if not self.slug: 
+            self.slug = slugify(self.username)
+        super().save(*args, **kwargs)
+
+    def save(self,*args,**kwargs):
+        if self.pk:
+            old_obj = User.objects.get(pk=self.pk)
+            if self.profile_image and self.profile_image != old_obj.profile_image:
+                if old_obj.profile_image:
+                    os.remove(old_obj.profile_image.path)
+        super().save(*args, **kwargs)

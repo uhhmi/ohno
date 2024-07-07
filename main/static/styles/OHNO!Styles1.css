@@ -1,0 +1,394 @@
+*{
+	margin: 0;
+	padding: 0;
+	color: white;
+	font-size: 100%;
+	box-sizing: border-box;
+}
+
+/* Specifics */
+
+	.a-tag{
+		padding: 20px;
+	}	 
+
+	.categories--wrap{
+	overflow: scroll;
+	scrollbar-width: none;
+	margin: 0 .5rem;
+	flex-wrap: nowrap !important;
+	}
+
+	#category__title{
+		margin: 1rem 1.5rem;
+		font-size: 130%;
+		font-family: 'Playfair Display', serif;
+	}
+
+	#head-1, .head-1__gridContainer,.usersV,.main__flexWrapper{
+		padding-bottom: 3rem;
+		margin: auto;
+		max-width: 1200px !important;
+		width: 100% !important;
+	}
+
+	.body-1{
+		margin: auto;
+		max-width: 1500px !important; 
+		width: 100% !important;
+	}
+
+	.hidden{
+		display: none;
+	}
+
+
+/* Specifics */
+
+body{
+	background-color:#000000;
+	height: 100%;
+}
+
+/* Nav */
+	
+	.head-1__nav{
+		display: flex;
+		justify-content: space-between;
+		margin: .5rem 0 0 0;
+		max-width: 100vw;
+	}
+
+	.head-1__logoContainer{
+		flex-basis: 6rem ;
+
+	}
+
+	.head-1__logo{
+		max-width: 100%;
+		max-height: 100%;
+		border-radius: 20px;
+	}
+
+	.head-1__sbarForm{
+		align-self: center;
+
+	}
+
+	.head-1__sbar{
+		width: 13rem;
+		padding: .4rem 0 .4rem 0;
+		border-radius: 1.1rem;
+		background: linear-gradient(0.25turn, #1a1a1a, #1b1b1b, #1d1d1d);
+		border: none;
+	}
+
+	.head-1__userContainer{
+		display: block;
+		align-self: center;
+		text-decoration: none;
+	}
+
+	.head-1__loginButton{
+		padding: .4rem;
+		background-color: #52c755;
+		border-radius: 15%;
+		color: #000000;
+		font-family: 'kanit', sans-serif;
+		border: #efefef inset .2rem;
+	}
+
+	.head-1__loginButton:hover{
+		background-color: #42b446;
+	}
+
+	.logout{
+		background-color: #c4063d;
+	}
+
+	.logout:hover{
+		background-color: #b2042d;
+	}
+
+	.head-1__categories{
+		list-style:none;
+		display: flex;
+		gap: 1rem;
+		line-height: 2rem;
+		flex-wrap: wrap;
+	}
+
+
+	.head-1__categories--optns a{
+		font-family: 'Kanit', sans-serif;
+		color: #efefef;
+		text-decoration: none;
+		padding:.2rem .5rem .2rem;
+		background:linear-gradient(0.25turn, #1a1a1a, #1b1b1b, #1d1d1d);
+		border-radius: .6rem;
+		font-size: 18px;
+		text-wrap: nowrap;
+	}
+
+	.head-1__messages{
+		
+		font-family: 'kanit', sans-serif;
+		font-size: 120%;
+		padding: 1rem;
+		margin: auto;
+		color: #2ecc71;
+		width: fit-content;
+		
+	}
+
+/* nav */
+
+/* presentation */
+
+	.head-1__main{
+		width: 100vw;
+		height: fit-content;
+		text-align: center;
+		margin-bottom: 2.5rem;
+	}
+
+
+
+	.main__flexWrapper{
+		height: 100%;
+		display: flex;
+		flex-direction: row;
+		margin-bottom: 1.5rem;
+	}
+/* user */
+
+	.main__leftSide, .main__rightSide{
+		flex-basis: 50%;
+	}
+
+	.main_editButtonIn{
+		display: block;
+		width: 1.4rem;
+		height: 1.4rem;
+		float: right;
+		margin-right: 2rem;
+	}
+	.main__photoContainer{
+		display: block;
+		width: 120px;
+		height: 120px;
+		margin: auto;
+		border: solid #0a0a0a;
+		border-radius: 50%;
+		background-color: #ffffff;
+	}
+
+	.main__perfilImg{
+		width: 100%;
+		height: 100%;
+		border-radius: 50%;
+		transform: scale(1.05);
+	}
+
+	.main__infoContainer{
+		height: fit-content;
+		margin: 0 0 1rem 0;
+	}
+
+
+	.main__info--username{
+		font-family: "Playfair Display", serif;
+		font-weight: 200;
+		font-size: 120%;
+		margin-top: 1rem;
+		margin-bottom: .5rem;
+		text-align: start;
+	}
+	.main__info--names{
+		font-family: 'kanit', sans-serif;
+		color: #bebebe;
+		font-weight: 200;
+		padding-top: .5rem;
+		display: block;
+		text-align: start;
+	}
+
+	.main__info--mail{
+		font-family: 'Cormorant Garamond', serif;
+		color: #bebebe;
+		margin-top: .1rem;
+		display: block;
+		text-align: start;
+	}
+
+	.main__hr{
+		width: 80%;
+	}
+	
+	.main__buttonsContainer{
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+		gap: 3rem;
+		width: 100%;
+		height: 50%;
+		margin-top: 1.5rem;
+	}
+
+	.main__articleButton{
+		text-align: center;
+		display: block;
+		text-decoration: none;
+	}
+
+	.articleButton--tag{
+		display: block;
+		width: 8.4rem;
+	}
+
+/* Modal Login */
+
+/* Nav Users */
+
+	.usersV{
+		display: flex;
+		margin-bottom: 1.5rem;
+	}
+	.usersV__usersContainer{
+		text-decoration: none;
+		font-family: 'Playfair Display', serif;
+	}
+	.usersV__userImg{
+		width: 3rem;
+		height: 2.5rem;
+		border-radius: 1.5rem;
+	}
+
+	.usersV__usersImgContainer{
+		text-align: center;
+		margin: 0 .5rem;
+	}
+	.arrow--left{
+		margin-left: .5rem;
+
+	}
+
+	.arrow--rigth{
+		margin-right: .5rem;
+	}
+
+	.usersV__arrowImg{
+		width: 2.3rem;
+		height: 2.3rem;
+		background: radial-gradient(#efefef,#efefef ,#0a0a0a, #000000);
+		border-radius: 1.5rem;
+		margin: 1.1rem 0;
+		
+	}
+
+/* presentation end */
+
+	.body-1__containerPost{
+
+		height: fit-content;
+		width: 90%;
+		margin: auto;
+		margin-bottom: 2rem;
+		padding: 1rem;
+		background: #111111;
+		border-radius: .5rem;
+	}
+
+
+
+	.body-1__imgPost{
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		border-radius: .5rem;
+	}
+
+	.body-1__titleContainer, .body-1__autorContainer{
+		height: 16%;
+		padding: .3rem 0;
+	}
+
+
+	.body-1__titlePost{
+		font-family: 'Honk', system-ui;
+		font-size: 150%;
+		padding: .5rem 0 .5rem 0;
+		line-height: 1.5rem;
+	}
+
+	.body-1__datePost{
+		font-family:'Kanit', sans-serif;
+		color: #bfbfbf;
+	}
+
+	.body-1__hr{
+		margin: .5rem 0;
+	}
+
+	i{
+		display: inline-block;
+		width: 100%;
+		font-family: 'Playfair Display', serif;
+		color: #efefef;
+		font-size: 110%;
+
+	}
+
+	.articlePost__authorImg{
+		width: 1.5rem;
+		height: 1.5rem;
+		border-radius: 50%;
+	}
+
+	.body-1__linkContainer{
+		text-decoration: none;
+	}
+
+	@media (min-width: 800px){
+		.main__photoContainer{
+			transform: scale(1.5);
+			margin-top: 2rem;
+		}
+		.main__buttonsContainer{
+			flex-direction: row;
+			position: relative;
+			left: 20rem;
+		}
+
+		.main__infoContainer{
+			position: relative;
+			right: 10rem;
+		}
+		.main__info--username{
+			font-size: 160%;
+		}
+		.main__info--mail, .main__info--names{
+			font-size: 120%;
+		}
+
+		.main_editButtonIn{
+			margin-right: 12rem;
+			transform: scale(1.3);
+		}
+
+		.body-1{
+			display: grid;
+			gap: 1rem;
+			grid-template-columns: repeat(3, 1fr);
+			grid-template-rows: auto;
+		}
+	}
+/* Pagination */
+
+	.pagination{
+		font-family: 'kanit', sans-serif;
+		font-size: 120%;
+		text-align: center;
+		margin-bottom: 1rem;
+	}

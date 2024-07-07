@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% include 'layouts/Head.html' with title=category.name %}
+</head>
+<body>
+    {% include 'layouts/Nav.html' %}
+
+    <h1 id="category__title">{{slug}}</h1>
+    <section class="body-1">
+        {% include 'layouts/Articles.html' %}
+    </section>
+</body>
+</html>

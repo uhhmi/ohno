@@ -1,0 +1,46 @@
+{% load static %}
+<div class="deskContainer">
+    <header id="head-1"> 
+
+        <nav class="head-1__nav">
+
+            <a href="{% url 'home' %}" class="head-1__logoContainer">
+                    <img src="{% static 'svg/OHNO!Logo.svg'%}" alt="Logo" class="head-1__logo">   
+            </a>
+
+            <form action="" method="POST" class="head-1__sbarForm">
+                <input type="text" class="head-1__sbar">
+            </form>
+
+            {% if request.user.is_authenticated %}
+                
+                <a href="{% url 'logout' %}" class="head-1__userContainer rojo">
+                    <span class="head-1__loginButton logout">logout</span>
+                </a>
+            {% else %}
+                    
+                <a href="{% url 'login' %}" class="head-1__userContainer verde">
+                    <span class="head-1__loginButton">Login</span>
+                </a>
+                    
+            {% endif %}
+
+        </nav>
+        
+        {% if categories_list %}
+            <nav class="head-1__nav2">
+                <ul class="head-1__categories categories--wrap">
+                    {% for category in categories_list %}
+                        <li class="head-1__categories--optns">
+                            <a href="{% url 'categories-article' category.slug%}">
+                                {{category}}
+                            </a>	
+                        </li>
+                    {% endfor %}        
+                </ul>
+            </nav>
+        {% endif %}
+        
+
+    </header>
+</div>
