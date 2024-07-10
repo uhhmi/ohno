@@ -26,9 +26,4 @@ class ArticleCreationForm(forms.ModelForm):
                 })
         }
 
-    def save(self):
-        article_image = self.cleaned_data['article_image']
-        MAX_SIZE_IMAGE = 1 * 1024 * 1024
-        if article_image.size > MAX_SIZE_IMAGE:
-            raise ValidationError(F'Article image size is over the limit, {MAX_SIZE_IMAGE}')
-        return article_image
+    

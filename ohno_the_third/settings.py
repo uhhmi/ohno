@@ -42,7 +42,7 @@ INSTALLED_APPS = [
     'Post_manager',
 ]
 
-AUTH_MODEL_USER = 'main.User'
+AUTH_USER_MODEL= 'main.User'
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',

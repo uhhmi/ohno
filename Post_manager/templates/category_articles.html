@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    {% include 'layouts/Head.html' with title=category.name %}
+    {% include 'layouts/Head.html' with title=slug %}
 </head>
 <body>
     {% include 'layouts/Nav.html' %}
@@ -11,4 +11,5 @@
         {% include 'layouts/Articles.html' %}
     </section>
 </body>
+
 </html>

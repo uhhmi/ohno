@@ -33,7 +33,7 @@ class Article(models.Model):
     title = models.CharField(max_length=100)
     content = models.TextField()
     published = models.BooleanField(default=True)
-    article_image = models.ImageField(upload_to=articles_img_path)
+    article_image = models.ImageField(upload_to=articles_img_path, null=True, blank=True)
     article_date = models.DateField(auto_now_add=True, editable=False)
     edit_date = models.DateField(auto_now=True, editable=True)
     slug = models.SlugField(unique=True, max_length=255, editable=False)
@@ -47,6 +47,9 @@ class Article(models.Model):
         if os.path.isfile(self.article_image.path):
             os.remove(self.article_image.path)
         super().delete(*args, **kwargs)
+    
+    def __str__(self):
+        return self.title
     
 @receiver(post_delete, sender=Article)
 def delete_article_image(sender, instance, **kwargs):

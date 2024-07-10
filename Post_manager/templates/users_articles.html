@@ -25,6 +25,11 @@
         </div>
     </div>	
 
-    {% include 'layouts/Articles.html' %}
+    {% if object_list %}
+		<section class="body-1">
+			{% include 'layouts/Articles.html' %}
+		</section>
+		{% include 'layouts/pagination.html' %}
+	{% endif %}
 </body>
 </html>

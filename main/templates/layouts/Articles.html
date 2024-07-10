@@ -3,7 +3,7 @@
 {% for article in articles %}
    
     <article class="body-1__containerPost">
-        <a href="{% url 'specific-article' article.slug article.article_id %}" class="body-1__linkContainer">
+        <a href="{% url 'specific-article' article.slug %}" class="body-1__linkContainer">
             <div class="body-1__imgContainer">
                 <img src='{{article.article_image.url}}' alt="Article Imagen" class="body-1__imgPost">
                 <h2 class="body-1__titlePost">{{article.title}}</h2>
@@ -13,23 +13,28 @@
         <ul class="head-1__categories wrap--corrector">
             {% for category in article.categories.all %}
                 <li class="head-1__categories--optns">
-                    <a href="{% url 'categories-article' category.id  %}">
-                        {{category.name}}
+                    <a href="{% url 'categories-article' category.slug  %}">
+                        {{category.category_name}}
                     </a>	
                 </li>
             {% endfor %}
         </ul>
             
         <div class="body-1__autorContainer">
-
-            <i>{{article.author_username}}
-                {% if article.author_profile_pic %}
-                    <img src="{{article.author_profile_pic.url}}" alt="author_profile_pic" class="articlePost__authorImg">
-                {% else %}
-                    <img src="{% static 'img/Default_picture_profile.png' %}" alt="author_profile_pic" class="articlePost__authorImg">	
-                {% endif %}
-            </i>
-            <span class="body-1__datePost">{{article.article_date}}</span>
+            <a href="{% url 'user-article' article.author.slug %}">
+                <i>{{article.author.username}}
+                    {% if article.author.profile_image%}
+                        <img src="{{article.author.profile_image.url}}" alt="author_profile_pic" class="articlePost__authorImg">
+                    {% else %}
+                        <img src="{% static 'img/Default_picture_profile.png' %}" alt="author_profile_pic" class="articlePost__authorImg">	
+                    {% endif %}
+                </i>
+            </a>
+            {% if article.edit_date %}
+                <span class="body-1__datePost">{{article.edit_date}}</span>
+            {% else %}
+                <span class="body-1__datePost">{{article.article_date}}</span>
+            {% endif %}
         </div>
             
     </article>

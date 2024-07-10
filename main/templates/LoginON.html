@@ -8,7 +8,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>OHNO! Login</title>
     <link rel="stylesheet" href="{% static 'styles\OHNO!RyL.css' %}">
-
+    <link rel="icon" href="{% static 'img/favicon.ico' %}" type="image/x-icon">
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap" rel="stylesheet">
@@ -39,17 +40,18 @@
             </h1>      
           
                 <form action="" method="POST" class="main-bg__registerForm">
-
+                  
                     {% csrf_token %}
-                        
+
                     {% if form.errors %}
-                        {% for error in form.errors %}
+                        {% for error in form.errors.values %}
                                 <strong class='main-bg__errorsMessages'>
                                     {{error}}
                                 </strong> 
                         {% endfor %}
                     {% endif %}
 
+                    
                     {{form.username|add_class:'main-bg__input userHand'|attr:'placeholder:Username'}}
                     {{form.password|add_class:'main-bg__input pass1Hand'|attr:'placeholder:Password'}}
                     <div class="main-bg--login__checkCon"> <strong>Recordar</strong><input type="checkbox"> <a href="{% url 'register'%}"><italic>Registrate</italic></a></div>

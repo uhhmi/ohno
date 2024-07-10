@@ -3,6 +3,8 @@ from django import forms
 from django.contrib.auth.hashers import make_password
 from django.core.exceptions import ValidationError
 from django.utils.text import slugify
+from django.contrib.auth.forms import AuthenticationForm
+from django.utils.translation import gettext_lazy as _
 
 class RegisterForm(forms.ModelForm):
     
@@ -55,10 +57,11 @@ class RegisterForm(forms.ModelForm):
         return password
     
     def clean_slug(self):
-        username = self.cleaned_data['username']
-        slug = slugify(username, allow_unicode=True)  
+        username = self.cleaned_data.get('username')
+        slug = slugify(username, allow_unicode=True)
         return slug
         
+            
     def save(self, commit=True):
         instance = super().save(commit=False)
         instance.password = make_password(self.cleaned_data['password'])
@@ -101,4 +104,5 @@ class UpdateForm(forms.ModelForm):
                 count += 1
             return potential_slug
         return self.cleaned_data['slug']
-    
+   
+  

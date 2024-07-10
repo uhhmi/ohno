@@ -12,8 +12,9 @@ from .forms import ArticleCreationForm
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.utils.text import slugify
+from django.contrib.messages.views import SuccessMessageMixin
 
-class ArticleCreationView(LoginRequiredMixin, CreateView):
+class ArticleCreationView(SuccessMessageMixin,LoginRequiredMixin, CreateView):
     
     model = Article
     form_class = ArticleCreationForm
@@ -21,6 +22,7 @@ class ArticleCreationView(LoginRequiredMixin, CreateView):
     success_url = '/home/'
     login_url = '/login/'
     redirect_field_name = 'next'
+    success_message = 'Created Successfully'
 
     def form_valid(self, form):
         form.instance.author = self.request.user
@@ -54,25 +56,29 @@ def CreateTagView(request):
 
 class UserArticlesView(ListView):
     
+    model = Article
     template_name = 'users_articles.html'
     paginate_by = 9
+    context_object_name = 'articles'
 
     def get_queryset(self) -> QuerySet[Any]:
-        user_id = self.kwargs.get('id')
-        user = get_object_or_404(User, pk=user_id)
+        slug = self.kwargs.get('slug')
+        user = get_object_or_404(User, slug=slug)
         return Article.objects.filter(author=user)
     
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['user'] = get_object_or_404(User, pk=self.kwargs.get('id'))
+        context['user'] = get_object_or_404(User, slug=self.kwargs.get('slug'))
         context['categories_list'] = Categories.objects.all()[:10]
         return context
     
 class TagArticleView(ListView):
 
+    model = Article
     template_name = 'category_articles.html'
     paginate_by = 9
-
+    context_object_name = 'articles'
+    
     def get_queryset(self) -> QuerySet[Any]:
         category_slug = self.kwargs.get('slug')
         category = get_object_or_404(Categories, slug=category_slug)
@@ -92,4 +98,6 @@ class SpecificArticleView(DetailView):
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)
-        context['article'] = Article.objects.filter(slug=self.kwargs.get('slug'))
+        context['categories_list'] = Categories.objects.all()[:10]
+        context['article'] = Article.objects.get(slug=self.kwargs.get('slug'))
+        return context

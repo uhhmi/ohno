@@ -10,11 +10,12 @@ from django.urls import reverse_lazy
 from django.core.paginator import Paginator
 from django.contrib.auth import logout
 from django.contrib.auth.mixins import LoginRequiredMixin
-
+from django.contrib.messages.views import SuccessMessageMixin
 
 class HomeView(ListView):
 
     template_name = 'mainON.html'
+    context_object_name = 'articles'
 
     def get_queryset(self):
    
@@ -32,7 +33,7 @@ class HomeView(ListView):
         if categories_list:
             context['categories_list'] = categories_list
        
-        context['title'] = 'OH NO !'
+        context['title'] = 'OHNO!'
 
         page_number = self.request.GET.get('page')
         if page_number:
@@ -44,14 +45,9 @@ class HomeView(ListView):
         return context
 
     def dispatch(self, request, *args, **kwargs):
-        """
-        Optional authentication check (uncomment if necessary).
-        """
-        # if not request.user.is_authenticated:
-        #     return HttpResponseRedirect('/login/')  # Redirect to login page
         return super().dispatch(request, *args, **kwargs)
     
-class RegisterManagerView(CreateView):
+class RegisterManagerView(SuccessMessageMixin, CreateView):
 
     model = User
     form_class = RegisterForm
@@ -75,9 +71,7 @@ class LoginManagerView(LoginView):
     def get_success_url(self) -> str:
         if self.request.user.is_authenticated:
             return '/home/'
-        return super().get_success_url()
-    
-
+        
 def logout_view(request):
     logout(request)
     return redirect('login')

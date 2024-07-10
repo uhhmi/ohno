@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>OHNO! Registro</title>
     <link rel="stylesheet" href="{% static 'styles/OHNO!RyL.css' %}">
+    <link rel="icon" href="{% static 'img/favicon.ico' %}" type="image/x-icon">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,9 +47,11 @@
                 {{form.password2}}
                 
                 {% if form.errors %}
-                    <strong class='main-bg__errorsMessages'>
-                        {{form.errors}}
-                    </strong>     
+                    {% for error in form.errors.values %}
+                        <strong class='main-bg__errorsMessages'>
+                            {{error}}
+                        </strong> 
+                    {% endfor %}
                 {% endif %}
                     
                 <input type="submit" class="main-bg__input--submit" value="Registrar">

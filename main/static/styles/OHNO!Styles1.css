@@ -8,6 +8,10 @@
 
 /* Specifics */
 
+	.deskContainer{
+		padding: 0 .5rem;
+	}
+
 	.a-tag{
 		padding: 20px;
 	}	 
@@ -150,6 +154,7 @@ body{
 		height: fit-content;
 		text-align: center;
 		margin-bottom: 2.5rem;
+		padding: 0 .5rem;
 	}
 
 

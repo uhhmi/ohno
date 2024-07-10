@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    {% include 'layouts/Head.html' %}
+    {% include 'layouts/Head.html' with title=article.title %}
     <link rel="stylesheet" href="{% static 'styles/Article_Post.css' %}">
 </head>
 <body>
@@ -22,7 +22,7 @@
                 {% for categoryPost in article.categories.all %}
                     <li class="head-1__categories--optns">
                          <a href="">
-                            {{categoryPost.name}}
+                            {{categoryPost.category_name}}
                         </a>	
                     </li>
                 {% endfor %}        
@@ -30,10 +30,10 @@
           
             <div class="articlePost__headSection">
                 <h1 class="articlePost__title">{{article.title}}</h1>
-                {% if article.author_profile_pic %}
-                    <span class="articlePost__username">{{article.author_username}} <img src="{{article.author_profile_pic.url}}" alt="author_profile_pic" class="articlePost__authorImg"></span>
+                {% if article.author.profile_image %}
+                    <span class="articlePost__username">{{article.author.username}} <img src="{{article.author.profile_image.url}}" alt="author_profile_pic" class="articlePost__authorImg"></span>
                 {% else %}
-                    <span class="articlePost__username">{{article.author_username}} <img src="{% static 'img/Default_picture_profile.png' %}" alt="author_profile_pic" class="articlePost__authorImg"></span>
+                    <span class="articlePost__username">{{article.username}} <img src="{% static 'img/Default_picture_profile.png' %}" alt="author_profile_pic" class="articlePost__authorImg"></span>
                 {% endif %}
                
                 <span class="articlePost__date">{{article.article_date}}</span>
