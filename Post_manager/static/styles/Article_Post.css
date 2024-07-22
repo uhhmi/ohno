@@ -59,6 +59,14 @@ pre {
     
 }
 
+.articlePost__username a{
+    text-decoration: none;
+}
+
+.articlePost__username a:hover{
+    text-decoration: underline;
+}
+
 .articlePost__authorImg{
     width: 1.5rem;
     height: 1.5rem;

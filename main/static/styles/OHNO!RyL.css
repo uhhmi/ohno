@@ -20,7 +20,7 @@
 #main-bg--login{
     width: 100vw;
     height: 100vh;
-    background-image: url('/static/img/OHNO!Bg-mobile.jpg');
+    background-image: url('/static/img/Login-Background-1-mobile.jpg');
     background-repeat: no-repeat;
     background-size: cover;
     display: flex;

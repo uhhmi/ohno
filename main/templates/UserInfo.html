@@ -8,38 +8,38 @@
 <body>
     
     {% include 'layouts/Nav.html' %}
-    
-    <form action="" method="POST" class="section88" enctype="multipart/form-data">
+    <main class="main__flexWrapper">  
+        <form action="" method="POST" class="section88" enctype="multipart/form-data">
 
-        {% include 'layouts/perfilImg.html' %}
+            {% include 'layouts/perfilImg.html' %}
 
-        {% csrf_token %}
-        
-            <p class="hidden">{{form.profile_image}}</p>
-            <label for="id_profile_image" class="section88__Label--imgSelect">
-                <div class="section88__Label--cameraC">
-                    <img src="{% static 'svg/User_Camera.svg' %}" alt="user camera">
-                </div>
-            </label>
-
-            <label class="section88__Label">{{form.username.label}}</label>
-            {{form.username}}
-            <label class="section88__Label">{{form.first_name.label}}</label>
-            {{form.first_name}}
-            <label class="section88__Label">{{form.last_name.label}}</label>
-            {{form.last_name}}
+            {% csrf_token %}
             
-            {{form.slug}}
+                <p class="hidden">{{form.profile_image}}</p>
+                <label for="id_profile_image" class="section88__Label--imgSelect">
+                    <div class="section88__Label--cameraC">
+                        <img src="{% static 'svg/User_Camera.svg' %}" alt="user camera">
+                    </div>
+                </label>
 
-            {% if form.errors %}
-                <strong class='main-bg__errorsMessages'>
-                    {{form.errors}}
-                </strong>    
-            {% endif %}
-   
-        
-        <input type="submit" id="section88__sendInfo--id" value="Actualizar">
-    </form>
-    
+                <label class="section88__Label">{{form.username.label}}</label>
+                {{form.username}}
+                <label class="section88__Label">{{form.first_name.label}}</label>
+                {{form.first_name}}
+                <label class="section88__Label">{{form.last_name.label}}</label>
+                {{form.last_name}}
+                
+                {{form.slug}}
+
+                {% if form.errors %}
+                    <strong class='main-bg__errorsMessages'>
+                        {{form.errors}}
+                    </strong>    
+                {% endif %}
+
+            
+            <input type="submit" id="section88__sendInfo--id" value="Actualizar">
+        </form>
+    </main>
 </body>
 </html>

@@ -14,7 +14,7 @@
 	height: 2.2rem;
 	border: none;
 	background-color: #1a1a1a;
-	text-indent: .5rem;
+	text-align: center;
 	border-radius: 3%;
 	font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
 }
@@ -78,4 +78,16 @@
 .main-bg__errorsMessages{
 	width: 100%;
 	margin: 1rem 0;
+}
+
+@media (min-width: 800px){
+	.section88{
+		flex-basis: 400px;
+		gap: 1.5rem;
+	}
+	.section88__Label--cameraC{
+		width: 30px;
+		top: 9rem;
+  		left: 54rem;
+	}
 }

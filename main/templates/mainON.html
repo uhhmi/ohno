@@ -69,39 +69,42 @@
 
 		{% if users_list %}
 			
-		<div class="deskContainer">
-			<nav class="usersV">
-				<div class="usersV__arrowContainer arrow--left">
-					<img src="{% static 'svg/arrowLeft.svg' %}" alt="" class="usersV__arrowImg">
-				</div>
+		<div class="deskContainer usersV__superiorNav">
 
+			
+			<nav class="usersV">
+
+				{% if users_list|length >= 10 %}
+					<div class="usersV__arrowContainer arrow--left">
+						<img src="{% static 'svg/arrowLeft.svg' %}" alt="" class="usersV__arrowImg">
+					</div>
+				{% endif %}
+				
 				<ul class="usersV__usersBar head-1__categories categories--wrap">
 							
 					{% for user in users_list %}
-
-						{% if not user.is_superuser %}
-					
-							<li>
-								<a href="{% url 'user-article' user.slug %}" class="usersV__usersContainer">
-								
-									<div class="usersV__usersImgContainer">
-										{% if user.profile_image %}
-											<img src="{{user.profile_image.url}}" alt="User_image" class="usersV__userImg --user">
-										{% else %}
-											<img src="{% static 'img/Default_picture_profile.png' %}" alt="User_image" class="usersV__userImg">
-										{% endif %}
-									</div>	
-									<span class="usersV__userUsername">{{user.username}}</span>
-								</a>
-							</li>
-						{% endif %}
+						<li>
+							<a href="{% url 'user-article' user.slug %}" class="usersV__usersContainer">
+							
+								<div class="usersV__usersImgContainer">
+									{% if user.profile_image %}
+										<img src="{{user.profile_image.url}}" alt="User_image" class="usersV__userImg --user">
+									{% else %}
+										<img src="{% static 'img/Default_picture_profile.png' %}" alt="User_image" class="usersV__userImg">
+									{% endif %}
+								</div>	
+								<span class="usersV__userUsername">{{user.username}}</span>
+							</a>
+						</li>
 					{% endfor %}
 									
 					</ul>
-
-				<div class="usersV__arrowContainer arrow--rigth">
-					<img src="{% static 'svg/arrowRight.svg' %}" alt="" class="usersV__arrowImg">
-				</div>
+				{% if users_list|length >= 10 %}
+					<div class="usersV__arrowContainer arrow--rigth">
+						<img src="{% static 'svg/arrowRight.svg' %}" alt="" class="usersV__arrowImg">
+					</div>
+				{% endif %}
+	
 			</nav> 
 		</div>
 		{% endif %}

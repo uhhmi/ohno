@@ -3,7 +3,6 @@ from django import forms
 from django.contrib.auth.hashers import make_password
 from django.core.exceptions import ValidationError
 from django.utils.text import slugify
-from django.contrib.auth.forms import AuthenticationForm
 from django.utils.translation import gettext_lazy as _
 
 class RegisterForm(forms.ModelForm):
@@ -35,6 +34,15 @@ class RegisterForm(forms.ModelForm):
                 }
             )
             
+        }
+
+        error_messages = {
+            'username': {
+                'invalid': 'Your username must contain only letters, numbers, and underscores.',  # Your custom message
+            },
+            'slug': {
+                'unique': 'Username too similar to another user. Please choose another',  # Your custom message
+            }
         }
 
     def clean_username(self):
@@ -92,17 +100,21 @@ class UpdateForm(forms.ModelForm):
             'profile_image': forms.ClearableFileInput(attrs={
                 'class': 'section88__inputs--img', 'maxfilesize': 1097152}),  
         }
-   
+
+    
+        error_messages = {
+            'username': {
+                'invalid': 'Your username must contain only letters, numbers, and underscores.',  # Your custom message
+            },
+            'slug': {
+                'unique': 'Username too similar to another user. Please choose another',  # Your custom message
+            }
+        }
+    
+        
     def clean_slug(self):
-        username = self.cleaned_data['username']
-        # Check for slug existence when username changes
-        if username != self.instance.username:
-            potential_slug = slugify(username)
-            count = 1
-            while User.objects.filter(slug=potential_slug).exists():
-                potential_slug = f'{slugify(username)}-{count}'
-                count += 1
-            return potential_slug
-        return self.cleaned_data['slug']
+        username = self.cleaned_data.get('username')
+        slug = slugify(username, allow_unicode=True)
+        return slug
    
   

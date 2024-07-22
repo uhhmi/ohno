@@ -3,11 +3,12 @@ from django.db import models
 from django.contrib.auth.models import AbstractUser
 from .pathfinders import users_profile_pic_path
 from django.utils.text import slugify
+from django.core.validators import RegexValidator
 
 
 class User(AbstractUser):
 
-    username = models.CharField(max_length=50, unique=True)
+    username = models.CharField(max_length=50, unique=True, validators=[RegexValidator(regex=r'^[A-Za-z0-9_]+$')])
     profile_image = models.ImageField(null=True, blank=True, upload_to=users_profile_pic_path)
     email = models.EmailField(unique=True)
     slug = models.SlugField(unique=True,blank=True)

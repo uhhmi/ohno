@@ -12,6 +12,10 @@
 		padding: 0 .5rem;
 	}
 
+	.usersV__superiorNav{
+		margin: 5rem 0 3rem 0;
+	}
+
 	.a-tag{
 		padding: 20px;
 	}	 
@@ -103,7 +107,7 @@ body{
 	}
 
 	.head-1__loginButton:hover{
-		background-color: #42b446;
+		background-color: #4ad446;
 	}
 
 	.logout{
@@ -133,6 +137,11 @@ body{
 		font-size: 18px;
 		text-wrap: nowrap;
 	}
+
+	.head-1__categories--optns a:hover{
+		background:linear-gradient(0.25turn, #2b2b2b, #3a3a3a, #1d1d1d);
+		transform: scale(1.5);
+	}	
 
 	.head-1__messages{
 		
@@ -259,10 +268,13 @@ body{
 	.usersV{
 		display: flex;
 		margin-bottom: 1.5rem;
+
 	}
 	.usersV__usersContainer{
 		text-decoration: none;
 		font-family: 'Playfair Display', serif;
+		display: block;
+		padding: 25px 10px 0 10px;
 	}
 	.usersV__userImg{
 		width: 3rem;
@@ -274,13 +286,35 @@ body{
 		text-align: center;
 		margin: 0 .5rem;
 	}
+
+	.usersV__usersBar{
+		padding: 20px 20px 0 20px;
+	}
+
+	@media (min-width: 800px){
+
+		.usersV__usersImgContainer{
+			transform: scale(1.5);
+		}
+
+		.usersV__usersContainer{
+			padding: 25px 20px 0 20px;
+		}
+		.usersV__usersBar{
+			line-height: 35px;
+  			padding-top: 20px;
+			gap: 1.5rem;
+		}
+	}
+
 	.arrow--left{
 		margin-left: .5rem;
-
+		padding-top: 25px;
 	}
 
 	.arrow--rigth{
 		margin-right: .5rem;
+		padding-top: 25px;
 	}
 
 	.usersV__arrowImg{
@@ -290,6 +324,12 @@ body{
 		border-radius: 1.5rem;
 		margin: 1.1rem 0;
 		
+		
+	}
+
+	.usersV__userUsername{
+		display: block;
+		text-align: center;
 	}
 
 /* presentation end */

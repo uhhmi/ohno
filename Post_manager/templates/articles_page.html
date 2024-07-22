@@ -31,9 +31,9 @@
             <div class="articlePost__headSection">
                 <h1 class="articlePost__title">{{article.title}}</h1>
                 {% if article.author.profile_image %}
-                    <span class="articlePost__username">{{article.author.username}} <img src="{{article.author.profile_image.url}}" alt="author_profile_pic" class="articlePost__authorImg"></span>
+                    <span class="articlePost__username"> <a href="{% url 'user-article' article.author.slug %}"> {{article.author.username}}</a> <img src="{{article.author.profile_image.url}}" alt="author_profile_pic" class="articlePost__authorImg"></span>
                 {% else %}
-                    <span class="articlePost__username">{{article.username}} <img src="{% static 'img/Default_picture_profile.png' %}" alt="author_profile_pic" class="articlePost__authorImg"></span>
+                    <span class="articlePost__username"> <a href="{% url 'user-article' article.author.slug %}"> {{article.author.username}}</a> <img src="{% static 'img/Default_picture_profile.png' %}" alt="author_profile_pic" class="articlePost__authorImg"></span>
                 {% endif %}
                
                 <span class="articlePost__date">{{article.article_date}}</span>

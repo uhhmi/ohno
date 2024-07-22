@@ -31,14 +31,14 @@ class ArticleCreationView(SuccessMessageMixin,LoginRequiredMixin, CreateView):
     
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)
-        context['categories_list'] = Categories.objects.all()[:10]
+        context['categories_list'] = Categories.objects.order_by('?')[:10]
         context['title'] = 'Article Creation'
         return context
     
 @login_required(login_url='login')
 def CreateTagView(request): 
     
-    categories_list = Categories.objects.all()[:10]
+    categories_list = Categories.objects.order_by('?')[:10]
     if request.method == 'POST':
 
         category = request.POST.get('category')
@@ -69,7 +69,7 @@ class UserArticlesView(ListView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['user'] = get_object_or_404(User, slug=self.kwargs.get('slug'))
-        context['categories_list'] = Categories.objects.all()[:10]
+        context['categories_list'] = Categories.objects.order_by('?')[:10]
         return context
     
 class TagArticleView(ListView):
@@ -86,7 +86,7 @@ class TagArticleView(ListView):
     
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['categories_list'] = Categories.objects.all()[:10]
+        context['categories_list'] = Categories.objects.order_by('?')[:10]
         context['slug'] = Categories.objects.get(slug=self.kwargs.get('slug'))
         return context
     
@@ -98,6 +98,6 @@ class SpecificArticleView(DetailView):
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)
-        context['categories_list'] = Categories.objects.all()[:10]
+        context['categories_list'] = Categories.objects.order_by('?')[:10]
         context['article'] = Article.objects.get(slug=self.kwargs.get('slug'))
         return context
