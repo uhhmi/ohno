@@ -2,3 +2,5 @@ venv.er
 media
 db.sqlite3
 .env
+.dockerignore
+Dockerfile
