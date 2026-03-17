@@ -1,10 +1,10 @@
-import os
 from django.db import models
 from django.contrib.auth.models import AbstractUser
 from .pathfinders import users_profile_pic_path
 from django.utils.text import slugify
 from django.core.validators import RegexValidator
-
+from django.db.models.signals import pre_save
+from django.dispatch import receiver
 
 class User(AbstractUser):
 
@@ -27,16 +27,13 @@ class User(AbstractUser):
         help_text="Specific permissions for this user.",
     )
 
+@receiver(pre_save, sender=User)
+def save_slug(sender, instance, **kwargs):
+    if not instance.slug: 
+        instance.slug = slugify(instance.username)
 
-    def save_slug(self, *args, **kwargs):
-        if not self.slug: 
-            self.slug = slugify(self.username)
-        super().save(*args, **kwargs)
-
-    def save(self,*args,**kwargs):
-        if self.pk:
-            old_obj = User.objects.get(pk=self.pk)
-            if self.profile_image and self.profile_image != old_obj.profile_image:
-                if old_obj.profile_image:
-                    os.remove(old_obj.profile_image.path)
-        super().save(*args, **kwargs)
+@receiver(pre_save, sender=User)
+def old_img_deletion(sender, instance, **kwargs):
+    old_img = User.objects.get(pk=instance.pk).profile_image
+    if old_img:
+        old_img.storage.delete(old_img.name)

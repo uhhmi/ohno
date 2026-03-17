@@ -7,11 +7,7 @@
             <a href="{% url 'home' %}" class="head-1__logoContainer">
                     <img src="{% static 'svg/OHNO!Logo.svg'%}" alt="Logo" class="head-1__logo">   
             </a>
-
-            <form action="" method="POST" class="head-1__sbarForm">
-                <input type="text" class="head-1__sbar">
-            </form>
-
+            
             {% if request.user.is_authenticated %}
                 
                 <a href="{% url 'logout' %}" class="head-1__userContainer rojo">

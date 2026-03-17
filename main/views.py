@@ -1,13 +1,11 @@
+from django.urls import reverse_lazy
+from Post_manager.models import Article, Categories
 from django.shortcuts import redirect
-from django.db.models.base import Model as Model
 from django.contrib.auth.views import  LoginView
 from django.views.generic.list import ListView
 from django.views.generic.edit import CreateView, UpdateView
 from .models import User
-from Post_manager.models import Article, Categories
 from .forms import RegisterForm, UpdateForm
-from django.urls import reverse_lazy
-from django.core.paginator import Paginator
 from django.contrib.auth import logout
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
@@ -20,7 +18,7 @@ class HomeView(ListView):
     paginate_by = 9
 
     def get_queryset(self):
-   
+
         articles = Article.objects.filter(published=True)
         return articles
 
@@ -34,14 +32,14 @@ class HomeView(ListView):
         categories_list = Categories.objects.order_by('?')[:10]
         if categories_list:
             context['categories_list'] = categories_list
-       
+
         context['title'] = 'OHNO!'
 
         return context
 
     def dispatch(self, request, *args, **kwargs):
         return super().dispatch(request, *args, **kwargs)
-    
+
 class RegisterManagerView(SuccessMessageMixin, CreateView):
 
     model = User
@@ -49,24 +47,24 @@ class RegisterManagerView(SuccessMessageMixin, CreateView):
     template_name = 'registerON.html'
     success_url = reverse_lazy('home')
     success_message = 'Registered Successfully'
-    
+
     def form_valid(self, form):
         return super().form_valid(form)
-    
+
     def get_success_url(self) -> str:
         if self.request.user.is_authenticated:
             return '/home/'
         return super().get_success_url()
 
 class LoginManagerView(LoginView):
-    
+
     template_name = 'LoginON.html'
     success_url = '/home/'
 
     def get_success_url(self) -> str:
         if self.request.user.is_authenticated:
             return '/home/'
-        
+
 def logout_view(request):
     logout(request)
     return redirect('login')
@@ -76,7 +74,7 @@ class ExtendUserView(SuccessMessageMixin,LoginRequiredMixin, UpdateView):
     model = User
     form_class = UpdateForm
     template_name = 'UserInfo.html'
-    success_url =('/home/')
+    success_url = '/home/'
     success_message = 'Update Correctly'
 
     def dispatch(self,request, *args, **kwargs):
@@ -85,12 +83,10 @@ class ExtendUserView(SuccessMessageMixin,LoginRequiredMixin, UpdateView):
 
             if user != request.user:
                 return redirect('logout')
-        return super().dispatch(request, *args, **kwargs)    
+        return super().dispatch(request, *args, **kwargs)
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['categories_list'] = Categories.objects.order_by('?')[:10]
         context['title'] = f'OHNO! {self.request.user.username} data'
         return context
-    
-

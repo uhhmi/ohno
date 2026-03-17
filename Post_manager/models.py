@@ -1,10 +1,16 @@
+"""
+  Article related models.
+"""
+
+import os
+from main.models import User
 from django.db import models
 from django.dispatch import receiver
 from django.utils.text import slugify
 from django.db.models.signals import post_delete
 from .pathfinders import articles_img_path
-import os
-from main.models import User
+
+
 
 # Create your models here.
 
@@ -17,7 +23,7 @@ class Categories(models.Model):
     class Meta:
         verbose_name = 'Articles Category'
         verbose_name_plural = 'Categories'
-    
+
     def save(self, *args, **kwargs):
         if not self.slug:
             self.slug = slugify(self.category_name)
@@ -25,7 +31,7 @@ class Categories(models.Model):
 
     def __str__(self) -> str:
         return self.category_name
-    
+
 class Article(models.Model):
 
     author = models.ForeignKey(User, on_delete=models.PROTECT, related_name='articles')
@@ -42,18 +48,17 @@ class Article(models.Model):
         if not self.slug:
             self.slug = slugify(self.title)
         super().save(*args, **kwargs)
-    
+
     def delete(self, *args, **kwargs):
         if os.path.isfile(self.article_image.path):
             os.remove(self.article_image.path)
         super().delete(*args, **kwargs)
-    
+
     def __str__(self):
         return self.title
-    
+
 @receiver(post_delete, sender=Article)
 def delete_article_image(sender, instance, **kwargs):
     image_folder = os.path.dirname(instance.article_image.path)
     if os.path.isdir(image_folder):
         os.rmdir(image_folder)
-

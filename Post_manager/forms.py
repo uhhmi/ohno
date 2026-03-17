@@ -1,6 +1,5 @@
 from django import forms
 from .models import Article, Categories
-from django.core.exceptions import ValidationError
 
 class ArticleCreationForm(forms.ModelForm):
     categories = forms.ModelMultipleChoiceField(
@@ -25,5 +24,3 @@ class ArticleCreationForm(forms.ModelForm):
                 'placeholder': 'Contenido', 'maxlength': 4000
                 })
         }
-
-    

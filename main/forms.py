@@ -1,20 +1,25 @@
+"""
+  Forms for the User model.
+"""
+
+from django.utils.translation import gettext_lazy as _
+from django.core.exceptions import ValidationError
 from .models import User
 from django import forms
 from django.contrib.auth.hashers import make_password
-from django.core.exceptions import ValidationError
 from django.utils.text import slugify
-from django.utils.translation import gettext_lazy as _
+
 
 class RegisterForm(forms.ModelForm):
-    
+
     password2 = forms.CharField(widget=forms.PasswordInput(attrs={
                 'class': 'main-bg__input pass2Hand',
                 'placeholder': 'Confirm Password'
                 }))
-    
+
     class Meta:
         model = User
-        fields = ['profile_image', 'username', 'first_name', 'last_name', 'email','password', 'slug']
+        fields = ['profile_image', 'username', 'first_name', 'last_name', 'email','password']
 
         widgets = {
             'username': forms.TextInput(attrs={
@@ -29,47 +34,31 @@ class RegisterForm(forms.ModelForm):
                 'class': 'main-bg__input pass1Hand',
                 'placeholder': 'Password'
                 }),
-            'slug': forms.TextInput(attrs={
-                'class': 'main-bg__input userHand hidden',
-                }
-            )
-            
         }
 
         error_messages = {
             'username': {
-                'invalid': 'Your username must contain only letters, numbers, and underscores.',  # Your custom message
+                'invalid': 'Your username must contain only letters, numbers, and underscores.',
+                'unique': 'This username is not availableeee.'
+
             },
             'slug': {
-                'unique': 'Username too similar to another user. Please choose another',  # Your custom message
+                'unique': 'Username too similar to another user. Please choose another',
+            },
+            'email': {
+                'unique': 'Email not available'
             }
+
         }
 
-    def clean_username(self):
-        username = self.cleaned_data.get('username')
-        if username and User.objects.filter(username=username).exists():
-            raise ValidationError(f'{username} is not available')
-        return username
-    
-    def clean_email(self):
-        email = self.cleaned_data.get('email')
-        if email and User.objects.filter(email=email).exists():
-            raise ValidationError(f'{email} adress is already in use.')
-        return email
-    
+
     def clean_password2(self):
         password = self.cleaned_data.get('password')
         password2 = self.cleaned_data.get('password2')
         if password and password2 and password != password2:
             raise ValidationError("Passwords Don't Match")
         return password
-    
-    def clean_slug(self):
-        username = self.cleaned_data.get('username')
-        slug = slugify(username, allow_unicode=True)
-        return slug
-        
-            
+
     def save(self, commit=True):
         instance = super().save(commit=False)
         instance.password = make_password(self.cleaned_data['password'])
@@ -78,8 +67,12 @@ class RegisterForm(forms.ModelForm):
         return instance
 
 class UpdateForm(forms.ModelForm):
+    """UpdateFrom for User model"""
 
     class Meta:
+        """
+          Meta class for RegisterForm
+        """
 
         model = User
         fields = ('profile_image','username', 'first_name', 'last_name', 'slug')
@@ -101,20 +94,11 @@ class UpdateForm(forms.ModelForm):
                 'class': 'section88__inputs--img', 'maxfilesize': 1097152}),  
         }
 
-    
         error_messages = {
             'username': {
-                'invalid': 'Your username must contain only letters, numbers, and underscores.',  # Your custom message
+                'invalid': 'Your username must contain only letters, numbers, and underscores.',
             },
             'slug': {
-                'unique': 'Username too similar to another user. Please choose another',  # Your custom message
+                'unique': 'Username too similar to another user. Please choose another',
             }
         }
-    
-        
-    def clean_slug(self):
-        username = self.cleaned_data.get('username')
-        slug = slugify(username, allow_unicode=True)
-        return slug
-   
-  

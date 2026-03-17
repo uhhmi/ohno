@@ -73,12 +73,6 @@
 
 			
 			<nav class="usersV">
-
-				{% if users_list|length >= 10 %}
-					<div class="usersV__arrowContainer arrow--left">
-						<img src="{% static 'svg/arrowLeft.svg' %}" alt="" class="usersV__arrowImg">
-					</div>
-				{% endif %}
 				
 				<ul class="usersV__usersBar head-1__categories categories--wrap">
 							
@@ -99,12 +93,6 @@
 					{% endfor %}
 									
 					</ul>
-				{% if users_list|length >= 10 %}
-					<div class="usersV__arrowContainer arrow--rigth">
-						<img src="{% static 'svg/arrowRight.svg' %}" alt="" class="usersV__arrowImg">
-					</div>
-				{% endif %}
-	
 			</nav> 
 		</div>
 		{% endif %}
