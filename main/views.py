@@ -46,24 +46,20 @@ class RegisterManagerView(SuccessMessageMixin, CreateView):
     form_class = RegisterForm
     template_name = 'registerON.html'
     success_url = reverse_lazy('home')
-    success_message = 'Registered Successfully'
+    success_message = 'Registrado exitosamente'
 
-    def form_valid(self, form):
-        return super().form_valid(form)
-
-    def get_success_url(self) -> str:
-        if self.request.user.is_authenticated:
-            return '/home/'
-        return super().get_success_url()
+    def dispatch(self, request, *args, **kwargs):
+        if request.user.is_authenticated:
+            return redirect("home")
+        return super().dispatch(request, *args, **kwargs)
 
 class LoginManagerView(LoginView):
-
     template_name = 'LoginON.html'
-    success_url = '/home/'
 
-    def get_success_url(self) -> str:
-        if self.request.user.is_authenticated:
-            return '/home/'
+    def dispatch(self, request, *args, **kwargs):
+        if request.user.is_authenticated:
+            return redirect("home")
+        return super().dispatch(request, *args, **kwargs)
 
 def logout_view(request):
     logout(request)
@@ -74,16 +70,11 @@ class ExtendUserView(SuccessMessageMixin,LoginRequiredMixin, UpdateView):
     model = User
     form_class = UpdateForm
     template_name = 'UserInfo.html'
-    success_url = '/home/'
-    success_message = 'Update Correctly'
+    success_url = reverse_lazy("home")
+    success_message = 'Actualizado exitosamente'
 
-    def dispatch(self,request, *args, **kwargs):
-        if request.user.is_authenticated:
-            user = User.objects.get(slug=self.kwargs['slug'])
-
-            if user != request.user:
-                return redirect('logout')
-        return super().dispatch(request, *args, **kwargs)
+    def get_object(self):
+        return self.request.user
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)

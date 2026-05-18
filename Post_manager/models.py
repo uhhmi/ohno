@@ -5,12 +5,11 @@
 import os
 from main.models import User
 from django.db import models
+from django.core.validators import FileExtensionValidator
 from django.dispatch import receiver
 from django.utils.text import slugify
 from django.db.models.signals import post_delete
 from .pathfinders import articles_img_path
-
-
 
 # Create your models here.
 
@@ -39,7 +38,12 @@ class Article(models.Model):
     title = models.CharField(max_length=100)
     content = models.TextField()
     published = models.BooleanField(default=True)
-    article_image = models.ImageField(upload_to=articles_img_path, null=True, blank=True)
+    article_image = models.ImageField(
+        upload_to=articles_img_path, 
+        null=True, 
+        blank=True,
+        validators=[FileExtensionValidator(allowed_extensions=["jpg", "jpeg", "png"], message="Formato de imagen invalido")]
+    )
     article_date = models.DateField(auto_now_add=True, editable=False)
     edit_date = models.DateField(auto_now=True, editable=True)
     slug = models.SlugField(unique=True, max_length=255, editable=False)
@@ -59,6 +63,6 @@ class Article(models.Model):
 
 @receiver(post_delete, sender=Article)
 def delete_article_image(sender, instance, **kwargs):
-    image_folder = os.path.dirname(instance.article_image.path)
-    if os.path.isdir(image_folder):
-        os.rmdir(image_folder)
+    image = instance.article_image
+    if image:
+        image.storage.delete(image.name)

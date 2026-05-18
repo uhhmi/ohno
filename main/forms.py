@@ -2,12 +2,10 @@
   Forms for the User model.
 """
 
-from django.utils.translation import gettext_lazy as _
 from django.core.exceptions import ValidationError
 from .models import User
 from django import forms
 from django.contrib.auth.hashers import make_password
-from django.utils.text import slugify
 
 
 class RegisterForm(forms.ModelForm):
@@ -15,7 +13,7 @@ class RegisterForm(forms.ModelForm):
     password2 = forms.CharField(widget=forms.PasswordInput(attrs={
                 'class': 'main-bg__input pass2Hand',
                 'placeholder': 'Confirm Password'
-                }))
+            }))
 
     class Meta:
         model = User
@@ -38,25 +36,24 @@ class RegisterForm(forms.ModelForm):
 
         error_messages = {
             'username': {
-                'invalid': 'Your username must contain only letters, numbers, and underscores.',
-                'unique': 'This username is not availableeee.'
+                'invalid': 'El nombre de usuario solo puede contener letras, numeros y _.',
+                'unique': 'Este nombre de usuario no está disponible.'
 
             },
             'slug': {
-                'unique': 'Username too similar to another user. Please choose another',
+                'unique': 'Nombre de usuario no disponible.',
             },
             'email': {
-                'unique': 'Email not available'
+                'unique': 'Este correo ya esta en uso.'
             }
 
         }
-
 
     def clean_password2(self):
         password = self.cleaned_data.get('password')
         password2 = self.cleaned_data.get('password2')
         if password and password2 and password != password2:
-            raise ValidationError("Passwords Don't Match")
+            raise ValidationError("Las contraseñas no coinciden.")
         return password
 
     def save(self, commit=True):
@@ -96,9 +93,9 @@ class UpdateForm(forms.ModelForm):
 
         error_messages = {
             'username': {
-                'invalid': 'Your username must contain only letters, numbers, and underscores.',
+                'invalid': 'El nombre de usuario solo puede contener letras, numeros y _.',
             },
             'slug': {
-                'unique': 'Username too similar to another user. Please choose another',
+                'unique': 'Este nombre de usuario no está disponible.',
             }
         }
