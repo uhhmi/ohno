@@ -4,7 +4,8 @@ from .models import Article, Categories
 class ArticleCreationForm(forms.ModelForm):
     categories = forms.ModelMultipleChoiceField(
         queryset=Categories.objects.all(),
-        widget=forms.SelectMultiple(attrs={'class': 'arc__articleInput arc--categories select2'}))
+        widget=forms.SelectMultiple(attrs={'class': 'arc__articleInput arc--categories select2'})
+    )
 
     class Meta:
         model = Article

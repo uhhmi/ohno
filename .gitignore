@@ -1,6 +1,21 @@
-venv.er
-media
-db.sqlite3
-.env
+# Docker Files.
 .dockerignore
 Dockerfile
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Django
+db.sqlite3
+*.log
+
+# Environment
+.env
+.venv.er/
+venv.er/
+
+# Static/media generated locally
+staticfiles/
+media/

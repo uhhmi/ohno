@@ -1,6 +1,9 @@
 import os
+import uuid
 
-def articles_img_path(instance, filename):
-    base_filename, file_extension = os.path.splitext(filename)
-    upload_path =f'articles/{instance.author.pk}/{instance.title}/{base_filename}{file_extension}'
-    return upload_path
+from django.utils.text import slugify
+
+def image_path(instance, filename):
+    _, ext = os.path.splitext(filename)
+    slug = slugify(instance.title)[:50]
+    return f"images/{slug}-{uuid.uuid4().hex[:8]}{ext.lower()}"

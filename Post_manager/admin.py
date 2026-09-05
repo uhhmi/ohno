@@ -6,5 +6,9 @@ class CategoryAdmin(admin.ModelAdmin):
 
     prepopulated_fields = {'slug': ('category_name',)}
 
-admin.site.register(Article)
+class ArticleAdmin(admin.ModelAdmin):
+
+    list_display = ("poster_id", "title", "category")
+
+admin.site.register(Article, ArticleAdmin)
 admin.site.register(Categories, CategoryAdmin)

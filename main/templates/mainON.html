@@ -9,99 +9,27 @@
 
 <body>
 	
-		{% include 'layouts/Nav.html' %}
+    {% include 'layouts/Nav.html' %}
 
-		<main class="head-1__main">
+    <main class="head-1__main">
 
-			{% if messages %}
-				{% for message in messages  %}
-					
-					<div class="head-1__messages verde">{{message}}</div>
+        {% if messages %}
+            {% for message in messages  %}
+                
+                <div class="head-1__messages verde">{{message}}</div>
 
-				{% endfor %}
-				
-			{% endif %}
+            {% endfor %}
+            
+        {% endif %}
 
-			{% if request.user.is_authenticated %}
+        {% include 'layouts/Logo.html'%}
+    </main>
 
-				<div class="main__flexWrapper">
-					<div class="main__leftSide">
-						
-						{% include 'layouts/perfilImg.html' %}
-
-						<div class="main__buttonsContainer">
-							
-							<a href="{% url 'article-create' %}" class="main__articleButton">
-								<strong class="head-1__txt12 logout">Crear Articulo</strong>
-							</a>
-							<a href="{% url 'category-create' %}" class="main__articleButton ">
-								<strong class="head-1__txt12 logout articleButton--tag">Crear Tag</strong>
-							</a>
-						</div>
-
-					</div>
-
-					<div class="main__rightSide">
-
-						<a href="{% url 'user-data' request.user.slug %}" class="a-tag"><img src="{% static 'svg/Gear.svg' %}" alt="Gear" class="main_editButtonIn"></a>
-						
-						<div class="main__infoContainer">
-							<h2 class="main__info--username">{{request.user.username}}</h2>
-							<hr class="main__hr">
-							{% if request.user.first_name and request.user.last_name%}
-								<span class="main__info--names">{{request.user.first_name}} {{request.user.last_name}}<span>
-							{% elif request.user.first_name %}
-								<span class="main__info--names">{{request.user.name}}<span>
-							{% endif %}
-							<span class="main__info--mail">{{request.user.email}}</span>
-						</div>	
-					</div>	
-				</div>
-			
-			{% else %}
-				{% include 'layouts/Logo.html' %}
-				<a href="{% url 'register' %}" class="head-1__gridItem g12">
-					<strong class="head-1__txt12 logout">Registrate</strong>
-				</a>
-			{% endif %}
-
-		</main>
-
-		{% if users_list %}
-			
-		<div class="deskContainer usersV__superiorNav">
-
-			
-			<nav class="usersV">
-				
-				<ul class="usersV__usersBar head-1__categories categories--wrap">
-							
-					{% for user in users_list %}
-						<li>
-							<a href="{% url 'user-article' user.slug %}" class="usersV__usersContainer">
-							
-								<div class="usersV__usersImgContainer">
-									{% if user.profile_image %}
-										<img src="{{user.profile_image.url}}" alt="User_image" class="usersV__userImg --user">
-									{% else %}
-										<img src="{% static 'img/Default_picture_profile.png' %}" alt="User_image" class="usersV__userImg">
-									{% endif %}
-								</div>	
-								<span class="usersV__userUsername">{{user.username}}</span>
-							</a>
-						</li>
-					{% endfor %}
-									
-					</ul>
-			</nav> 
-		</div>
-		{% endif %}
-		
-		{% if articles %}
-			<section class="body-1">
-				{% include 'layouts/Articles.html' %}
-			</section>
-			{% include 'layouts/pagination.html' %}
-		{% endif %}
+    {% if articles %}
+        <section class="body-1">
+            {% include 'layouts/Articles.html' %}
+        </section>
+        {% include 'layouts/pagination.html' %}
+    {% endif %}
 	
 </body>

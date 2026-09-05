@@ -21,15 +21,6 @@
         </ul>
             
         <div class="body-1__autorContainer">
-            <a href="{% url 'user-article' article.author.slug %}">
-                <i>{{article.author.username}}
-                    {% if article.author.profile_image%}
-                        <img src="{{article.author.profile_image.url}}" alt="author_profile_pic" class="articlePost__authorImg">
-                    {% else %}
-                        <img src="{% static 'img/Default_picture_profile.png' %}" alt="author_profile_pic" class="articlePost__authorImg">	
-                    {% endif %}
-                </i>
-            </a>
             {% if article.edit_date %}
                 <span class="body-1__datePost">{{article.edit_date}}</span>
             {% else %}

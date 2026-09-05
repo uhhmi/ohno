@@ -1,15 +1,7 @@
-"""
-  Article related models.
-"""
-
-import os
-from main.models import User
 from django.db import models
 from django.core.validators import FileExtensionValidator
-from django.dispatch import receiver
 from django.utils.text import slugify
-from django.db.models.signals import post_delete
-from .pathfinders import articles_img_path
+from .pathfinders import image_path
 
 # Create your models here.
 
@@ -33,36 +25,40 @@ class Categories(models.Model):
 
 class Article(models.Model):
 
-    author = models.ForeignKey(User, on_delete=models.PROTECT, related_name='articles')
-    categories = models.ManyToManyField(to=Categories, blank=True, related_name='written_articles')
+    category = models.ForeignKey(Categories, default=1, on_delete=models.PROTECT)
+    poster_id = models.CharField(max_length=12, editable=False, db_index=True)
     title = models.CharField(max_length=100)
     content = models.TextField()
     published = models.BooleanField(default=True)
     article_image = models.ImageField(
-        upload_to=articles_img_path, 
-        null=True, 
-        blank=True,
-        validators=[FileExtensionValidator(allowed_extensions=["jpg", "jpeg", "png"], message="Formato de imagen invalido")]
+        upload_to=image_path, 
+        validators= [
+            FileExtensionValidator(
+                allowed_extensions=["jpg", "jpeg", "png", "webp"], 
+                message="Formato de imagen invalido"
+            )
+        ]
     )
     article_date = models.DateField(auto_now_add=True, editable=False)
     edit_date = models.DateField(auto_now=True, editable=True)
     slug = models.SlugField(unique=True, max_length=255, editable=False)
 
-    def save_slug(self, *args, **kwargs):
-        if not self.slug:
-            self.slug = slugify(self.title)
-        super().save(*args, **kwargs)
-
-    def delete(self, *args, **kwargs):
-        if os.path.isfile(self.article_image.path):
-            os.remove(self.article_image.path)
-        super().delete(*args, **kwargs)
-
     def __str__(self):
         return self.title
 
-@receiver(post_delete, sender=Article)
-def delete_article_image(sender, instance, **kwargs):
-    image = instance.article_image
-    if image:
-        image.storage.delete(image.name)
+class Comment(models.Model):
+    article = models.ForeignKey(Article, blank=False, null=False, on_delete=models.CASCADE) 
+    to = models.ForeignKey("self", blank=True, null=False, on_delete=models.CASCADE)
+    poster_id = models.CharField(max_length=12, editable=False, db_index=True)
+    content = models.TextField()
+    comment_image = models.ImageField(
+        upload_to="pathfinder",
+        null=True,
+        blank=True,
+        validators= [
+            FileExtensionValidator(
+                allowed_extensions=["jpg", "jpeg", "png", "webp"], 
+                message="Formato de imagen invalido"
+            )
+        ]
+    )
