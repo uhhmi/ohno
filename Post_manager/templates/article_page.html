@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% include 'layouts/Head.html' with title=article.title %}
+    <link rel="stylesheet" href="{% static 'styles/Article_Post.css' %}">
+</head>
+<body>
+    {% include 'layouts/Nav.html' %}
+
+    <article id="{{article.poster_id}}{{article.id}}" class="articlePost">
+     
+        {% if article.article_image != 'null' and article.article_image.url|length >= 1 %}
+            <div class="articlePost__imgContainer">
+                <img src="{{article.article_image.url}}" alt="Image for {{article.title}}" class="articlePost__articleImg">
+            </div>    
+        {% endif %}
+        
+        <div class="articlePost__textArea">
+        
+            <ul class="head-1__categories">
+                {% for categoryPost in article.categories.all %}
+                    <li class="head-1__categories--optns">
+                         <a href="">
+                            {{categoryPost.category_name}}
+                        </a>	
+                    </li>
+                {% endfor %}        
+            </ul>
+          
+            <div class="articlePost__headSection">
+                <h1 class="articlePost__title">{{article.title}}</h1>
+                <span class="articlePost__date">{{article.article_date}}</span>
+                <a href="#{{article.poster_id}}{{article.id}}" class="articlePost__date">{{article.poster_id}}{{article.id}}</a>
+            </div>
+            <pre class="articlePost__content">{{article.content|safe}}</pre>
+        </div>
+    </article>
+
+    <ul>
+      {% for comment in comments  %}
+        <li>
+          {% if comment.comment_image != null and comment.comment_image.url|length >= 1 %}
+            <div>
+              <img src="{{comment.comment_image.url}}" alt="Reply Image {{comment.poster_id}}{{comment.id}}">
+            </div>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+
+    <div class="footer__comment">
+        <span style="text-decoration: underline;">Añade un comentario. . .</span>
+    </div>
+    
+    <dialog>
+      <form action="" method="POST" enctype="multipart/form-data">
+        <input type="text">
+        <textarea name="" id="" placeholder="Escribe un comentario" />
+        <label for="comment_image">Quieres usar una imagen. . .</label>
+        <input
+          id="comment_image"
+          name="comment_image"
+          type="file" 
+          accept="image/jpeg,image/png,image/webp"
+        >
+        
+      </form>
+    </dialog>
+</body>
+</html>

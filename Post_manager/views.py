@@ -71,7 +71,7 @@ class TagArticleView(ListView):
 class SpecificArticleView(DetailView):
 
     model = Article
-    template_name = 'articles_page.html'
+    template_name = 'article_page.html'
     context_object_name = 'article'
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:

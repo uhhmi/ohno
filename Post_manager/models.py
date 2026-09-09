@@ -52,7 +52,7 @@ class Comment(models.Model):
     poster_id = models.CharField(max_length=12, editable=False, db_index=True)
     content = models.TextField()
     comment_image = models.ImageField(
-        upload_to="pathfinder",
+        upload_to=image_path,
         null=True,
         blank=True,
         validators= [
