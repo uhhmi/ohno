@@ -41,8 +41,12 @@
 	}
 
 	.body-1{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
 		margin: auto;
-		max-width: 1500px !important; 
+		max-width: 1420px !important; 
 		width: 100% !important;
 	}
 
@@ -69,53 +73,12 @@ body{
 
 	.head-1__logoContainer{
 		flex-basis: 6rem ;
-
 	}
 
 	.head-1__logo{
 		max-width: 100%;
 		max-height: 100%;
 		border-radius: 20px;
-	}
-
-	.head-1__sbarForm{
-		align-self: center;
-
-	}
-
-	.head-1__sbar{
-		width: 13rem;
-		padding: .4rem 0 .4rem 0;
-		border-radius: 1.1rem;
-		background: linear-gradient(0.25turn, #1a1a1a, #1b1b1b, #1d1d1d);
-		border: none;
-	}
-
-	.head-1__userContainer{
-		display: block;
-		align-self: center;
-		text-decoration: none;
-	}
-
-	.head-1__loginButton{
-		padding: .4rem;
-		background-color: #52c755;
-		border-radius: 15%;
-		color: #000000;
-		font-family: 'kanit', sans-serif;
-		border: #efefef inset .2rem;
-	}
-
-	.head-1__loginButton:hover{
-		background-color: #4ad446;
-	}
-
-	.logout{
-		background-color: #c4063d;
-	}
-
-	.logout:hover{
-		background-color: #b2042d;
 	}
 
 	.head-1__categories{
@@ -126,9 +89,8 @@ body{
 		flex-wrap: wrap;
 	}
 
-
 	.head-1__categories--optns a{
-		font-family: 'Kanit', sans-serif;
+		font-family: monospace;
 		color: #efefef;
 		text-decoration: none;
 		padding:.2rem .5rem .2rem;
@@ -145,7 +107,7 @@ body{
 
 	.head-1__messages{
 		
-		font-family: 'kanit', sans-serif;
+		font-family: monospace;
 		font-size: 120%;
 		padding: 1rem;
 		margin: auto;
@@ -166,8 +128,6 @@ body{
 		padding: 0 .5rem;
 	}
 
-
-
 	.main__flexWrapper{
 		height: 100%;
 		display: flex;
@@ -178,61 +138,6 @@ body{
 
 	.main__leftSide, .main__rightSide{
 		flex-basis: 50%;
-	}
-
-	.main_editButtonIn{
-		display: block;
-		width: 1.4rem;
-		height: 1.4rem;
-		float: right;
-		margin-right: 2rem;
-	}
-	.main__photoContainer{
-		display: block;
-		width: 120px;
-		height: 120px;
-		margin: auto;
-		border: solid #0a0a0a;
-		border-radius: 50%;
-		background-color: #ffffff;
-	}
-
-	.main__perfilImg{
-		width: 100%;
-		height: 100%;
-		border-radius: 50%;
-		transform: scale(1.05);
-	}
-
-	.main__infoContainer{
-		height: fit-content;
-		margin: 0 0 1rem 0;
-	}
-
-
-	.main__info--username{
-		font-family: "Playfair Display", serif;
-		font-weight: 200;
-		font-size: 120%;
-		margin-top: 1rem;
-		margin-bottom: .5rem;
-		text-align: start;
-	}
-	.main__info--names{
-		font-family: 'kanit', sans-serif;
-		color: #bebebe;
-		font-weight: 200;
-		padding-top: .5rem;
-		display: block;
-		text-align: start;
-	}
-
-	.main__info--mail{
-		font-family: 'Cormorant Garamond', serif;
-		color: #bebebe;
-		margin-top: .1rem;
-		display: block;
-		text-align: start;
 	}
 
 	.main__hr{
@@ -263,89 +168,17 @@ body{
 
 /* Modal Login */
 
-/* Nav Users */
-
-	.usersV{
-		display: flex;
-		margin-bottom: 1.5rem;
-
-	}
-	.usersV__usersContainer{
-		text-decoration: none;
-		font-family: 'Playfair Display', serif;
-		display: block;
-		padding: 25px 10px 0 10px;
-	}
-	.usersV__userImg{
-		width: 3rem;
-		height: 2.5rem;
-		border-radius: 1.5rem;
-	}
-
-	.usersV__usersImgContainer{
-		text-align: center;
-		margin: 0 .5rem;
-	}
-
-	.usersV__usersBar{
-		padding: 20px 20px 0 20px;
-	}
-
-	@media (min-width: 800px){
-
-		.usersV__usersImgContainer{
-			transform: scale(1.5);
-		}
-
-		.usersV__usersContainer{
-			padding: 25px 20px 0 20px;
-		}
-		.usersV__usersBar{
-			line-height: 35px;
-  			padding-top: 20px;
-			gap: 1.5rem;
-		}
-	}
-
-	.arrow--left{
-		margin-left: .5rem;
-		padding-top: 25px;
-	}
-
-	.arrow--rigth{
-		margin-right: .5rem;
-		padding-top: 25px;
-	}
-
-	.usersV__arrowImg{
-		width: 2.3rem;
-		height: 2.3rem;
-		background: radial-gradient(#efefef,#efefef ,#0a0a0a, #000000);
-		border-radius: 1.5rem;
-		margin: 1.1rem 0;
-		
-		
-	}
-
-	.usersV__userUsername{
-		display: block;
-		text-align: center;
-	}
-
 /* presentation end */
 
 	.body-1__containerPost{
-
-		height: fit-content;
-		width: 90%;
-		margin: auto;
-		margin-bottom: 2rem;
+    position: relative;
+		height: 25rem;
+		width: 85%;
 		padding: 1rem;
 		background: #111111;
 		border-radius: .5rem;
+    overflow: hidden;
 	}
-
-
 
 	.body-1__imgPost{
 		width: 100%;
@@ -354,6 +187,21 @@ body{
 		border-radius: .5rem;
 	}
 
+  .body-1__PostContentCard {
+    position: absolute;
+    bottom: 1px;
+    right: 1px;
+    width: 70%;
+    padding: 1rem;
+    border-radius: 5px;
+    background-color: #1a1a1a;
+    transition: transform 0.3s ease-in-out;
+  }
+
+   .body-1__linkContainer:hover + .body-1__PostContentCard {
+      transform: translateY(100%);
+    }
+
 	.body-1__titleContainer, .body-1__autorContainer{
 		height: 16%;
 		padding: .3rem 0;
@@ -361,15 +209,21 @@ body{
 
 
 	.body-1__titlePost{
-		font-family: 'Honk', system-ui;
-		font-size: 150%;
-		padding: .5rem 0 .5rem 0;
+		font-family:'Castoro Titling', Georgia;
+		font-size: 120%;
 		line-height: 1.5rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
 	}
 
 	.body-1__datePost{
-		font-family:'Kanit', sans-serif;
+		font-family: sans-serif;
 		color: #bfbfbf;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 	}
 
 	.body-1__hr{
@@ -379,16 +233,10 @@ body{
 	i{
 		display: inline-block;
 		width: 100%;
-		font-family: 'Playfair Display', serif;
+		font-family: serif;
 		color: #efefef;
 		font-size: 110%;
 
-	}
-
-	.articlePost__authorImg{
-		width: 1.5rem;
-		height: 1.5rem;
-		border-radius: 50%;
 	}
 
 	.body-1__linkContainer{
@@ -427,12 +275,23 @@ body{
 			gap: 1rem;
 			grid-template-columns: repeat(3, 1fr);
 			grid-template-rows: auto;
+      place-items: center;
 		}
+
+    .body-1__containerPost{
+      position: relative;
+      height: 25rem;
+      width: 25rem;
+      padding: 1rem;
+      background: #111111;
+      border-radius: .5rem;
+      overflow: hidden;
+    }
 	}
 /* Pagination */
 
 	.pagination{
-		font-family: 'kanit', sans-serif;
+		font-family: sans-serif;
 		font-size: 120%;
 		text-align: center;
 		margin-bottom: 1rem;

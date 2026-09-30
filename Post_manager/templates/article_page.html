@@ -69,12 +69,14 @@
           X
       </button>
       </div>
+
       <form
         class="modal--form"
         action=""
         method="POST" 
         enctype="multipart/form-data"
       >
+        {% csrf_token %}
         <div class="img__display--container">
           <img
             id="image_preview"

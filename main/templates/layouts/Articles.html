@@ -4,31 +4,32 @@
    
     <article class="body-1__containerPost">
         <a href="{% url 'specific-article' article.slug %}" class="body-1__linkContainer">
-            <div class="body-1__imgContainer">
-                <img src='{{article.article_image.url}}' alt="Article Imagen" class="body-1__imgPost">
-                <h2 class="body-1__titlePost">{{article.title}}</h2>
-            </div>
+            <img src='{{article.article_image.url}}' alt="Article Imagen" class="body-1__imgPost">
         </a>
-        <hr class="body-1__hr">
-        <ul class="head-1__categories wrap--corrector">
-            {% for category in article.categories.all %}
-                <li class="head-1__categories--optns">
-                    <a href="{% url 'categories-article' category.slug  %}">
-                        {{category.category_name}}
-                    </a>	
-                </li>
-            {% endfor %}
-        </ul>
+        
+        <div class="body-1__PostContentCard">
+          <h2 class="body-1__titlePost">{{article.title}}</h2>
+          <hr class="body-1__hr">
+          
+          <div>
+              by. {{article.poster_id}}
+          </div>
+
+          <div class="body-1__autorContainer">
+              {% if article.edit_date %}
+                  <span class="body-1__datePost">{{article.edit_date}}</span>
+              {% else %}
+                  <span class="body-1__datePost">{{article.article_date}}</span>
+              {% endif %}
+          </div>
             
-        <div class="body-1__autorContainer">
-            {% if article.edit_date %}
-                <span class="body-1__datePost">{{article.edit_date}}</span>
-            {% else %}
-                <span class="body-1__datePost">{{article.article_date}}</span>
-            {% endif %}
+          <span class="head-1__categories--optns" style="float: right;">
+              <a href="{% url 'categories-article' article.category.slug %}">
+                  {{article.category.category_name}}
+              </a>
+          </span>
+          
         </div>
-            
     </article>
  
 {% endfor %}
-

@@ -4,37 +4,32 @@
 <head>
     {% include 'layouts/Head.html' %}
     <link rel="stylesheet" href="{% static 'styles/articleCreation.css' %}">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />
 </head>
 <body>
     {% include 'layouts/Nav.html' %}
 
     <section class="arc">
-
+      <article class="arc__layout">
         <label for="id_article_image" class="arc__imgContainer">
-            <img src="" alt="" class="arc__articleImg">
+            <img src="{% static 'img/image-placeholder.webp'%}" alt="Preview Image" class="arc__articleImg">
         </label>
 
         <form method="POST" class="arc__form" enctype="multipart/form-data">
             
             {% csrf_token %}
-            {% for field in form %}
-                {{field}}
-            {% endfor %}
-            <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
-            <script>
-                $(document).ready(function () {
-                    $('.select2').select2();
-                });
+            <div class="arc__fileInputs">
+              {{form.article_image}}
+              {{form.category}}
+            </div>
 
-            </script>
-
+            {{form.title}}
+            {{form.content}}
+        
             <input type="submit" class="arc__inputSubmit" value="Publicar">
         </form>
-
+      </article>
     </section>
   
-    <script src="{% static 'Js/image_preview.js' %}"></script>
+    <script src="{% static 'js/image_preview.js' %}"></script>
 </body>
 </html>
