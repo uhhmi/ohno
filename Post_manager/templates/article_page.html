@@ -4,6 +4,7 @@
 <head>
     {% include 'layouts/Head.html' with title=article.title %}
     <link rel="stylesheet" href="{% static 'styles/Article_Post.css' %}">
+    <script src="{% static 'js/modal.js' %}" defer></script>
 </head>
 <body>
     {% include 'layouts/Nav.html' %}
@@ -38,7 +39,7 @@
     </article>
 
     <ul>
-      {% for comment in comments  %}
+      {% for comment in comments %}
         <li>
           {% if comment.comment_image != null and comment.comment_image.url|length >= 1 %}
             <div>
@@ -50,21 +51,51 @@
     </ul>
 
     <div class="footer__comment">
-        <span style="text-decoration: underline;">Añade un comentario. . .</span>
+      <a class="modal__opener">Añade un comentario. . .</a>
     </div>
-    
-    <dialog>
-      <form action="" method="POST" enctype="multipart/form-data">
-        <input type="text">
-        <textarea name="" id="" placeholder="Escribe un comentario" />
-        <label for="comment_image">Quieres usar una imagen. . .</label>
-        <input
-          id="comment_image"
-          name="comment_image"
-          type="file" 
-          accept="image/jpeg,image/png,image/webp"
-        >
-        
+
+    <dialog id="modal" class="modal">
+      <div class="modal--header">
+        Comentario en articulo {{article.title}}
+        <button
+          class="modal_close"
+          style="float: right;
+            background-color: #fff9f2;
+            font-weight: 600;
+            color: #000;
+            padding: 0 7px;
+            border: 1px solid #000;
+            border-radius: 1px;">
+          X
+      </button>
+      </div>
+      <form
+        class="modal--form"
+        action=""
+        method="POST" 
+        enctype="multipart/form-data"
+      >
+        <div class="img__display--container">
+          <img
+            id="image_preview"
+            class="img__display--preview" 
+            src="{% static 'img/image-placeholder.webp'%}" 
+            alt="Image Preview">
+        </div>
+
+        <textarea name="comment-content" id="comment-content" placeholder="Escribe un comentario"></textarea>
+        <div class="img__upload">
+          <label for="comment_image" class="img__upload--label">
+            Elige una imagen
+          </label>
+          <input
+            id="comment_image"
+            name="comment_image"
+            type="file" 
+            accept="image/jpeg,image/png,image/webp"
+          >
+          <button type="submit" style="margin: 0 1rem; font-weight: 600;">Publicar</button>
+        </div>
       </form>
     </dialog>
 </body>

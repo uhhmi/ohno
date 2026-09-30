@@ -80,6 +80,120 @@ pre {
   border-top: 1px solid #adadad;
 }
 
+.modal {
+  position: fixed;
+  margin: 0;
+  top: 50%;
+  left: 50%;
+  width: 95vw;
+  background: #FFF9F2;
+  border: none;
+  border-radius: 5px;
+  transform: translate(-50%, -50%);
+}
+
+.modal--header {
+  margin: 5px 0;
+  padding: .5rem;
+  border: 1px solid #000;
+
+  background-color: #FF7F50;
+
+  font-family: monospace;
+  font-size: large;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #000;
+
+  overflow: hidden;
+
+  cursor: grab;
+  user-select: none;
+}
+
+.modal--header:active {
+  cursor: grabbing;
+}
+
+.modal--form {
+  display: flex;
+  gap: .5rem;
+  margin: .5rem;
+  justify-content: space-between;
+  align-items: center;
+  flex-direction: column;
+
+  width: 95%;
+  height: 30rem;
+}
+
+.modal--form:first-child {
+  flex: 3;
+}
+
+.modal--form textarea {
+  flex: 3;
+  padding: .5rem;
+  width: 90%;
+  font-size: larger;
+  color: #000;
+}
+
+.modal--form button {
+  padding: .5rem;
+  color: black;
+}
+
+.img__upload {
+  width: 100%; 
+  display: flex; 
+  justify-content: space-between;
+}
+
+.img__upload input {
+  display: none;
+}
+
+.img__upload--label {
+  padding: .5rem;
+  background: #eeefef;
+  border: 1px solid #aaabab;
+  border-radius: 2px;
+  font-weight: 600;
+  color: #000;
+}
+
+.img__display--container {
+  width: 15rem;
+  height: 15rem;
+}
+
+.img__display--preview {
+  width: 100%;
+  height: 100%;
+  border: 1px solid #000;
+  border-radius: 5px;
+}
+
+
+@media ( min-width: 620px ) {
+  .modal {
+    width: 360px;
+  }
+
+  .modal--form {
+    height: 25rem;
+  }
+
+  .img__display--container {
+    width: 10rem;
+    height: 10rem;
+  }
+}
+
+
 @media (min-width: 800px){
     .articlePost__imgContainer{
         width: 100%;
