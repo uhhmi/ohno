@@ -25,6 +25,10 @@
         {% include 'layouts/Logo.html'%}
     </main>
 
+    <div style="margin: 2rem; text-align: center;">
+        <a href="{% url 'article-create' %}" style="font-family: monospace; font-size: 150%;">Aporta un Articulo. >>></a>
+    </div>
+
     {% if articles %}
         <section class="body-1">
             {% include 'layouts/Articles.html' %}
