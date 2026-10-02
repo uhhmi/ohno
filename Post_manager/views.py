@@ -1,15 +1,20 @@
-import secrets
 from typing import Any
+
 from django.conf import settings
+from django.contrib.messages.views import SuccessMessageMixin
 from django.db.models.query import QuerySet
-from django.shortcuts import get_object_or_404
+from django.shortcuts import get_object_or_404, redirect
+from django.views.generic.detail import DetailView
 from django.views.generic.edit import CreateView
 from django.views.generic.list import ListView
-from django.views.generic.detail import DetailView
-from .models import Article, Categories
-from .forms import ArticleCreationForm
-from django.utils.text import slugify
-from django.contrib.messages.views import SuccessMessageMixin
+
+from .forms import ArticleCreationForm, CommentForm
+from .models import Article, Categories, Comment
+from .utils import (
+    generate_post_id,
+    get_or_create_cookie_token,
+)
+
 
 class ArticleCreationView(SuccessMessageMixin, CreateView):
     
@@ -21,14 +26,14 @@ class ArticleCreationView(SuccessMessageMixin, CreateView):
     success_message = 'Created Successfully'
     
     def form_valid(self, form):
-        cookie_token = self.request.COOKIES.get("token")
-        new_cookie = False
+        cookie_token, new_cookie = get_or_create_cookie_token(
+            self.request
+        )
 
-        if cookie_token is None:
-            cookie_token = secrets.token_hex(32)
-            new_cookie = True
-
-        form.instance._anon_token = cookie_token
+        form.instance.post_id = generate_post_id(
+            cookie_token,
+            "A",
+        )
 
         response = super().form_valid(form)
 
@@ -36,7 +41,7 @@ class ArticleCreationView(SuccessMessageMixin, CreateView):
             response.set_cookie(
                 "token",
                 cookie_token,
-                max_age=60 * 60 * 24 * 365 * 2,  # 2 years
+                max_age=60 * 60 * 24 * 365 * 2,
                 httponly=True,
                 secure=not settings.DEBUG,
                 samesite="Lax",
@@ -69,13 +74,57 @@ class TagArticleView(ListView):
         return context
 
 class SpecificArticleView(DetailView):
-
     model = Article
-    template_name = 'article_page.html'
-    context_object_name = 'article'
+    template_name = "article_page.html"
+    context_object_name = "article"
 
-    def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
+    def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['categories_list'] = Categories.objects.order_by('?')[:10]
-        context['article'] = Article.objects.get(slug=self.kwargs.get('slug'))
+
+        context["categories_list"] = Categories.objects.order_by("?")[:10]
+        context["comments"] = Comment.objects.filter(article=self.object)
+        context["comment_form"] = CommentForm()
+
         return context
+
+    def post(self, request, *args, **kwargs):
+        self.object = self.get_object()
+
+        form = CommentForm(request.POST, request.FILES)
+
+        if form.is_valid():
+            comment = form.save(commit=False)
+
+            # Article comes from the URL / DetailView
+            comment.article = self.object
+
+            cookie_token, new_cookie = get_or_create_cookie_token(request)
+
+            comment.post_id = generate_post_id(
+                cookie_token,
+                "C",
+            )
+
+            comment.save()
+
+            response = redirect(
+                "specific-article",
+                slug=self.object.slug
+            )
+
+            if new_cookie:
+                response.set_cookie(
+                    "token",
+                    cookie_token,
+                    max_age=60 * 60 * 24 * 365 * 2,
+                    httponly=True,
+                    secure=not settings.DEBUG,
+                    samesite="Lax",
+                )
+
+            return response
+
+        context = self.get_context_data()
+        context["comment_form"] = form
+
+        return self.render_to_response(context)

@@ -1,0 +1,34 @@
+{% load comment_tags %}
+{% load post_tags %}
+
+<li id="{{ comment|post_id }}">
+    <div class="comment--frame">
+      {% if comment.comment_image != null and comment.comment_image.url|length >= 1 %}
+          <div class="comment__imgContainer">
+              <img src="{{comment.comment_image.url}}" alt="Image for {{comment.title}}" class="comment__articleImg">
+          </div>  
+      {% endif %}
+
+      <div style="display: flex; flex-direction: column;">
+          <div style="margin: .5rem 0;">
+              <a href="{{comment.comment_image.url}}">{{comment.comment_image.url}}</a>
+              <div style="display: flex; gap: .5rem;">
+                <a href="#{{comment|post_id}}" class="articlePost__date">{{comment|post_id}}</a>
+                <button
+                    class="reply_button"
+                    style="color: #1a1a1a; padding: 0 .1rem; font-weight: 800; cursor: pointer;"
+                    data-poster-id="{{comment.poster_id}}"
+                    data-comment-id="{{comment.id}}"
+                >
+                  >>
+                </button>
+              </div>
+              <span>{{comment.comment_date}}</span>
+          </div>
+        
+          <p class="comment--content">
+              {{comment.content|comment_references}}   
+          </p>
+      </div>
+    </div>
+</li>

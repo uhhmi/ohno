@@ -1,6 +1,7 @@
 from django import forms
+from django.core.exceptions import ValidationError
 
-from .models import Article, Categories
+from .models import Article, Categories, Comment
 
 
 class ArticleCreationForm(forms.ModelForm):
@@ -17,15 +18,55 @@ class ArticleCreationForm(forms.ModelForm):
 
         widgets = {  # noqa: RUF012
             'article_image': forms.FileInput(attrs={
+                "id": "arc__articleImage--input",
                 'class': 'arc__articleInput arc--img',
-                'accept': 'image/*', 'maxfilesize': 1097152
+                'accept': 'image/*',
+                'maxfilesize': 1097152
             }),
             'title': forms.TextInput(attrs={
                 'class': 'arc__articleInput arc--title body-1__titlePost',
-                'placeholder': 'Titulo', 'maxlength': 150
+                'placeholder': 'Titulo',
+                'maxlength': 150
             }),
             'content': forms.Textarea(attrs={
-                'class': 'arc__articleInput arc--content ',
-                'placeholder': 'Contenido', 'maxlength': 4000
+                'class': 'arc__articleInput arc--content',
+                'placeholder': 'Contenido',
+                'maxlength': 4000
             })
         }
+
+class CommentForm (forms.ModelForm):
+    
+    class Meta:
+        model = Comment
+        fields = ("content", "comment_image")
+
+        widgets = {  # noqa: RUF012
+            "content": forms.Textarea(
+                attrs={
+                    "name": "comment_content",
+                    "id": "comment_content",
+                    "placeholder": "Escribe un comentario",
+                    'maxlength': 4000
+                }
+            ),
+            "comment_image": forms.FileInput(
+                attrs={
+                    "id": "comment_image",
+                    "name": "comment_image",
+                    "type": "file",
+                    "accept": "image/jpeg,image/png,image/webp",
+                    'maxfilesize': 1097152
+                }
+            )
+        }
+
+    def clean_references(self):
+        references = self.cleaned_data["references"]
+
+        if any(ref.article_id != self.instance.article_id for ref in references):
+            raise ValidationError(
+                "A comment can only reference comments from the same article."
+            )
+
+        return references

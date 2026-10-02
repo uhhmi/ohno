@@ -1,20 +1,28 @@
 {% load static %}
+{% load comment_tags %}
+{% load post_tags %}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     {% include 'layouts/Head.html' with title=article.title %}
     <link rel="stylesheet" href="{% static 'styles/Article_Post.css' %}">
     <script src="{% static 'js/modal.js' %}" defer></script>
+    <script src="{% static 'js/image_native_size.js' %}" defer></script>
 </head>
+
 <body>
     {% include 'layouts/Nav.html' %}
 
-    <article id="{{article.poster_id}}{{article.id}}" class="articlePost">
+    <article id="{{ article|post_id }}" class="articlePost">
      
         {% if article.article_image != 'null' and article.article_image.url|length >= 1 %}
-            <div class="articlePost__imgContainer">
-                <img src="{{article.article_image.url}}" alt="Image for {{article.title}}" class="articlePost__articleImg">
-            </div>    
+            <div style="display:flex; flex-direction: column;">
+              <div class="articlePost__imgContainer">
+                  <img src="{{article.article_image.url}}" alt="Image for {{article.title}}" class="articlePost__articleImg">
+              </div>  
+              <a href="{{article.article_image.url}}">{{article.article_image.url}}</a>
+            </div>
         {% endif %}
         
         <div class="articlePost__textArea">
@@ -31,74 +39,33 @@
           
             <div class="articlePost__headSection">
                 <h1 class="articlePost__title">{{article.title}}</h1>
+                <div style="display: flex; gap: .5rem;">
+                    <a href="#{{article.poster_id}}{{article.id}}" class="articlePost__date">{{article.poster_id}}{{article.id}}</a>
+                    <button 
+                        style="color: #1a1a1a; padding: 0 .1rem; font-weight: 800; cursor: pointer;"
+                        class="reply_button"
+                        data-poster-id="{{article.poster_id}}"
+                        data-article-id="{{article.id}}"
+                    > 
+                      >> 
+                    </button>
+                </div>
                 <span class="articlePost__date">{{article.article_date}}</span>
-                <a href="#{{article.poster_id}}{{article.id}}" class="articlePost__date">{{article.poster_id}}{{article.id}}</a>
             </div>
             <pre class="articlePost__content">{{article.content|safe}}</pre>
         </div>
     </article>
 
-    <ul>
+    <ul class="commentPost">
       {% for comment in comments %}
-        <li>
-          {% if comment.comment_image != null and comment.comment_image.url|length >= 1 %}
-            <div>
-              <img src="{{comment.comment_image.url}}" alt="Reply Image {{comment.poster_id}}{{comment.id}}">
-            </div>
-          {% endif %}
-        </li>
+          {% include "layouts/comment.html" %}
       {% endfor %}
     </ul>
 
+    {% include "layouts/comment_create.html" with comment=comment_form %}
+
     <div class="footer__comment">
-      <a class="modal__opener">Añade un comentario. . .</a>
+      <a class="modal__opener" style="text-decoration: underline; cursor: pointer;">Añade un comentario. . .</a>
     </div>
-
-    <dialog id="modal" class="modal">
-      <div class="modal--header">
-        Comentario en articulo {{article.title}}
-        <button
-          class="modal_close"
-          style="float: right;
-            background-color: #fff9f2;
-            font-weight: 600;
-            color: #000;
-            padding: 0 7px;
-            border: 1px solid #000;
-            border-radius: 1px;">
-          X
-      </button>
-      </div>
-
-      <form
-        class="modal--form"
-        action=""
-        method="POST" 
-        enctype="multipart/form-data"
-      >
-        {% csrf_token %}
-        <div class="img__display--container">
-          <img
-            id="image_preview"
-            class="img__display--preview" 
-            src="{% static 'img/image-placeholder.webp'%}" 
-            alt="Image Preview">
-        </div>
-
-        <textarea name="comment-content" id="comment-content" placeholder="Escribe un comentario"></textarea>
-        <div class="img__upload">
-          <label for="comment_image" class="img__upload--label">
-            Elige una imagen
-          </label>
-          <input
-            id="comment_image"
-            name="comment_image"
-            type="file" 
-            accept="image/jpeg,image/png,image/webp"
-          >
-          <button type="submit" style="margin: 0 1rem; font-weight: 600;">Publicar</button>
-        </div>
-      </form>
-    </dialog>
 </body>
 </html>
