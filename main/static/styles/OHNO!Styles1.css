@@ -40,12 +40,13 @@
 		width: 100% !important;
 	}
 
-	.body-1{
+	.body-1 {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 1rem;
 		margin: auto;
+    padding: 2rem 0;
 		max-width: 1420px !important; 
 		width: 100% !important;
 	}

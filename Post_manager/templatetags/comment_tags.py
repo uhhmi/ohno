@@ -9,7 +9,7 @@ register = template.Library()
 
 @register.filter
 def comment_references(content):
-    pattern = r">>([A-Z0-9]{12}\d+)"
+    pattern = r"&gt;&gt;([A-Z0-9]{10})"
 
     content = escape(content)
 
@@ -17,6 +17,6 @@ def comment_references(content):
         re.sub(
             pattern,
             r'<a href="#\1" class="comment--reference">&gt;&gt;\1</a>',
-            content
+            content,
         )
     )
