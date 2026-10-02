@@ -1,5 +1,6 @@
 from django.urls import path
-from Post_manager.views import ArticleCreationView, TagArticleView, SpecificArticleView
+
+from Post_manager.views import ArticleCreationView, SpecificArticleView, TagArticleView
 
 urlpatterns = [
     path('article-create', ArticleCreationView.as_view(), name='article-create'),

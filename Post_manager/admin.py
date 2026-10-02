@@ -10,11 +10,11 @@ class CategoryAdmin(admin.ModelAdmin):
 
 class ArticleAdmin(admin.ModelAdmin):
 
-    list_display = ("poster_id", "title", "category")
+    list_display = ("post_id", "title", "category")
 
 class CommentAdmin(admin.ModelAdmin):
 
-    list_display = ("poster_id",)
+    list_display = ("post_id",)
 
 admin.site.register(Article, ArticleAdmin)
 admin.site.register(Categories, CategoryAdmin)

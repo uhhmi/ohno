@@ -1,38 +1,37 @@
+# Create your models here.
+# import secrets
+# import time
+
 from django.core.validators import FileExtensionValidator
 from django.db import models
 from django.utils.text import slugify
 
 from .pathfinders import image_path
 
-# Create your models here.
 
-import secrets
-import time
+# def to_base36(number):
+#     chars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+#     result = ""
 
+#     while number:
+#         number, remainder = divmod(number, 36)
+#         result = chars[remainder] + result
 
-def to_base36(number):
-    chars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-    result = ""
-
-    while number:
-        number, remainder = divmod(number, 36)
-        result = chars[remainder] + result
-
-    return result or "0"
+#     return result or "0"
 
 
-def generate_poster_id(prefix):
-    timestamp = to_base36(int(time.time())).upper()
-    random_part = secrets.token_hex(3).upper()
+# def generate_poster_id(prefix):
+#     timestamp = to_base36(int(time.time())).upper()
+#     random_part = secrets.token_hex(3).upper()
 
-    return f"{prefix}{timestamp}{random_part}"[:12]
+#     return f"{prefix}{timestamp}{random_part}"[:12]
 
-def generate_article_poster_id():
-    return generate_poster_id("A")
+# def generate_article_poster_id():
+#     return generate_poster_id("A")
 
 
-def generate_comment_poster_id():
-    return generate_poster_id("C")
+# def generate_comment_poster_id():
+#     return generate_poster_id("C")
 
 class Categories(models.Model):
 
@@ -55,11 +54,10 @@ class Categories(models.Model):
 class Article(models.Model):
 
     category = models.ForeignKey(Categories, default=1, on_delete=models.PROTECT)
-    poster_id = models.CharField(
-        max_length=12,
+    post_id = models.CharField(
+        max_length=10,
         editable=False,
         db_index=True,
-        default=generate_article_poster_id
     )
     title = models.CharField(max_length=100)
     content = models.TextField()
@@ -87,11 +85,10 @@ class Comment(models.Model):
         related_name="comments"
     )
 
-    poster_id = models.CharField(
-        max_length=12,
+    post_id = models.CharField(
+        max_length=10,
         editable=False,
         db_index=True,
-        default=generate_comment_poster_id
     )
 
     content = models.TextField()
@@ -121,4 +118,4 @@ class Comment(models.Model):
     )
 
     def __str__(self):
-        return self.poster_id
+        return self.post_id

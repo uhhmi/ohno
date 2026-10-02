@@ -17,11 +17,11 @@ def get_or_create_cookie_token(request):
 def generate_post_id(cookie_token, post_type):
     cookie_part = hashlib.sha256(
         cookie_token.encode()
-    ).hexdigest().upper()[:5]
+    ).hexdigest().upper()[:4]
 
     random_part = "".join(
         secrets.choice(POST_ID_CHARS)
-        for _ in range(3)
+        for _ in range(5)
     )
 
-    return f"{cookie_part}{post_type}{random_part}"
+    return f"{post_type}{cookie_part}{random_part}"

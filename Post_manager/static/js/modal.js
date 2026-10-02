@@ -104,9 +104,8 @@ const replyButtons = document.querySelectorAll(".reply_button");
 replyButtons.forEach((button) => {
     button.addEventListener("click", () => {
         const posterId = button.dataset.posterId;
-        const targetId = button.dataset.commentId ?? button.dataset.articleId;
 
-        const reference = `>>${posterId}${targetId} `;
+        const reference = `>>${posterId} `;
 
         commentContent.value += reference;
 

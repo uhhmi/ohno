@@ -1,6 +1,5 @@
 {% load static %}
 {% load comment_tags %}
-{% load post_tags %}
 
 <!DOCTYPE html>
 <html lang="en">
@@ -14,7 +13,7 @@
 <body>
     {% include 'layouts/Nav.html' %}
 
-    <article id="{{ article|post_id }}" class="articlePost">
+    <article id="{{article.post_id}}" class="articlePost">
      
         {% if article.article_image != 'null' and article.article_image.url|length >= 1 %}
             <div style="display:flex; flex-direction: column;">
@@ -27,7 +26,7 @@
         
         <div class="articlePost__textArea">
         
-            <ul class="head-1__categories">
+            {% comment %} <ul class="head-1__categories">
                 {% for categoryPost in article.categories.all %}
                     <li class="head-1__categories--optns">
                          <a href="">
@@ -35,17 +34,16 @@
                         </a>	
                     </li>
                 {% endfor %}        
-            </ul>
+            </ul> {% endcomment %}
           
             <div class="articlePost__headSection">
                 <h1 class="articlePost__title">{{article.title}}</h1>
                 <div style="display: flex; gap: .5rem;">
-                    <a href="#{{article.poster_id}}{{article.id}}" class="articlePost__date">{{article.poster_id}}{{article.id}}</a>
+                    <a href="#{{article.post_id}}" class="articlePost__date">{{article.post_id}}</a>
                     <button 
                         style="color: #1a1a1a; padding: 0 .1rem; font-weight: 800; cursor: pointer;"
                         class="reply_button"
-                        data-poster-id="{{article.poster_id}}"
-                        data-article-id="{{article.id}}"
+                        data-poster-id="{{article.post_id}}"
                     > 
                       >> 
                     </button>
