@@ -1,21 +1,23 @@
 {% load comment_tags %}
 
 <li id="{{ comment.post_id }}">
-    <div class="comment--frame">
+    <div class="comment">
       {% if comment.comment_image != null and comment.comment_image.url|length >= 1 %}
-          <div class="comment__imgContainer">
-              <img src="{{comment.comment_image.url}}" alt="Image for {{comment.title}}" class="comment__articleImg">
+          <div class="comment--imgContainer">
+              <img src="{{comment.comment_image.url}}" alt="Image for {{comment.title}}" class="comment--commentImg">
           </div>  
       {% endif %}
 
-      <div style="display: flex; flex-direction: column;">
-          <div style="margin: .5rem 0;">
-              <a href="{{comment.comment_image.url}}">{{comment.comment_image.url}}</a>
-              <div style="display: flex; gap: .5rem;">
-                <a href="#{{comment.post_id}}" class="articlePost__date">{{comment.post_id}}</a>
+      <div class="comment--text_section">
+          <div class="comment--text_section-info">
+              {% if comment.comment_image != null and  comment.comment_image.url|length >= 1 %}
+                  <a href="{{comment.comment_image.url}}">{{comment.comment_image.url}}</a>
+              {% endif %}
+
+              <div class="comment--post_id-container">
+                <a href="#{{comment.post_id}}" class="comment--post_id">{{comment.post_id}}</a>
                 <button
-                    class="reply_button"
-                    style="color: #1a1a1a; padding: 0 .1rem; font-weight: 800; cursor: pointer;"
+                    class="reply__button"
                     data-poster-id="{{comment.post_id}}"
                 >
                   >>

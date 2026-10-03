@@ -15,11 +15,12 @@ pre {
     gap: 1rem; 
     margin: auto;
     max-width: 1420px !important;
-    width: 100% !important;
-    padding: 1.5rem;
+    width: 95% !important;
+    margin: .5rem;
+    padding: .5rem;
 }
 
-.commentPost {
+.comment_layout {
     height: fit-content; 
     display: flex;
     flex-direction: column;
@@ -32,7 +33,7 @@ pre {
 }
 
 .articlePost__imgContainer{
-    width: 90vw;
+    width: 100%;
     height: 25rem;
     padding: .5rem;
     overflow: hidden;
@@ -70,6 +71,7 @@ pre {
 .articlePost__content{
     font-size:140% ;
 }
+
 .articlePost__date{
     display: inline-block;
     color: #adadad;
@@ -97,18 +99,55 @@ pre {
     border-radius: 50%;
 }
 
-.comment__imgContainer{
+.comment {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    width: fit-content;
+    background: #1a1a1a;
+}
+
+.comment--imgContainer {
     width: 10rem;
     height: 10rem;
     padding: .5rem;
     overflow: hidden;
 }
 
-.comment--frame {
+.comment--commentImg {
+    width: 100%;
+    height: 100%;
+    border-radius: 5px;
+    object-fit: contain;
+    cursor: pointer;
+}
+
+.comment--imgContainer.is-expanded {
+    width: auto;
+    height: auto;
+    overflow: visible;
+}
+
+.comment--imgContainer.is-expanded .comment--commentImg {
+    width: auto;
+    height: auto;
+    object-fit: initial;
+}
+
+.comment:has(.comment--imgContainer.is-expanded) {
+    flex-direction: column;
+}
+
+.comment--text_section {
     display: flex;
-    padding: 1rem;
-    width: fit-content;
-    background: #1a1a1a;
+    flex-direction: column;
+    margin: .5rem;
+}
+
+.comment--text_section-info {
+    margin: .5rem;
+    padding: .5rem;
+    border-bottom: 1px solid #a1a1a1;
 }
 
 .comment--content {
@@ -116,11 +155,30 @@ pre {
   font-size: 130%;
 }
 
-.comment__articleImg {
-    width: 100%;
-    height: 100%;
-    border-radius: 5px;
-    object-fit: contain;
+.comment--post_id-container {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.comment--post_id {
+  padding: .4rem 0;
+  font-size: 120%;
+  color: #e45060;
+  text-underline-offset: 2px;
+}
+
+.comment--reference {
+    font-size: 110%;
+    color: #FDB773;
+    text-underline-offset: 2px;
+}
+
+.reply__button {
+    height: fit-content;
+    color: #1a1a1a;
+    padding: 0 .1rem;
+    font-weight: 800;
     cursor: pointer;
 }
 
@@ -248,7 +306,11 @@ pre {
 
 @media (min-width: 748px){
 
-  .articlePost{
+  .articlePost {
+      flex-direction: row;
+  }
+
+  .comment {
       flex-direction: row;
   }
 

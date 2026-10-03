@@ -25,24 +25,12 @@
         {% endif %}
         
         <div class="articlePost__textArea">
-        
-            {% comment %} <ul class="head-1__categories">
-                {% for categoryPost in article.categories.all %}
-                    <li class="head-1__categories--optns">
-                         <a href="">
-                            {{categoryPost.category_name}}
-                        </a>	
-                    </li>
-                {% endfor %}        
-            </ul> {% endcomment %}
-          
             <div class="articlePost__headSection">
                 <h1 class="articlePost__title">{{article.title}}</h1>
-                <div style="display: flex; gap: .5rem;">
-                    <a href="#{{article.post_id}}" class="articlePost__date">{{article.post_id}}</a>
-                    <button 
-                        style="color: #1a1a1a; padding: 0 .1rem; font-weight: 800; cursor: pointer;"
-                        class="reply_button"
+                <div class="comment--post_id-container">
+                    <a href="#{{article.post_id}}" class="comment--post_id">{{article.post_id}}</a>
+                    <button
+                        class="reply__button"
                         data-poster-id="{{article.post_id}}"
                     > 
                       >> 
@@ -54,7 +42,7 @@
         </div>
     </article>
 
-    <ul class="commentPost">
+    <ul class="comment_layout">
       {% for comment in comments %}
           {% include "layouts/comment.html" %}
       {% endfor %}

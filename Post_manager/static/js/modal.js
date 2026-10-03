@@ -99,7 +99,7 @@ input.addEventListener("change", () => {
 
 const commentContent = document.querySelector("#comment_content");
 
-const replyButtons = document.querySelectorAll(".reply_button");
+const replyButtons = document.querySelectorAll(".reply__button");
 
 replyButtons.forEach((button) => {
     button.addEventListener("click", () => {
