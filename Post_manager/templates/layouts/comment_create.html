@@ -2,7 +2,7 @@
 <dialog id="modal" class="modal">
     <div class="modal--header">
       <button
-          class="modal_close"
+          class="modal__close"
           style="float: right;
             background-color: #fff9f2;
             font-weight: 600;
@@ -23,18 +23,21 @@
       enctype="multipart/form-data"
     >
       {% csrf_token %}
-      <label for="comment_image" class="img__display--container">
+      <label for="modal--image" class="img__display--container">
         <img
-          id="image_preview"
+          id="image--preview"
           class="img__display--preview" 
           src="{% static 'img/image-placeholder.webp'%}" 
-          alt="Image Preview">
+          alt="Image Preview"
+        >
       </label>
 
       {{comment_form.content}}
 
+      <span id="character--count" class="modal--character__limit">4000 / 4000</span>
+
       <div class="img__upload">
-        <label for="comment_image" class="img__upload--label">
+        <label for="modal--image" class="img__upload--label">
           Elige una imagen
         </label>
 

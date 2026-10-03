@@ -35,6 +35,15 @@ class ArticleCreationForm(forms.ModelForm):
             })
         }
 
+    def __init__(self, *args, **kwargs):
+        category_slug = kwargs.pop("category_slug", None)
+        super().__init__(*args, **kwargs)
+
+        if category_slug:
+            self.fields["category"].initial = Categories.objects.get(
+                slug=category_slug
+            )
+
 class CommentForm (forms.ModelForm):
     
     class Meta:
@@ -44,16 +53,16 @@ class CommentForm (forms.ModelForm):
         widgets = {  # noqa: RUF012
             "content": forms.Textarea(
                 attrs={
-                    "name": "comment_content",
-                    "id": "comment_content",
+                    "id": "modal--content",
+                    "name": "modal--content",
                     "placeholder": "Escribe un comentario",
                     'maxlength': 4000
                 }
             ),
             "comment_image": forms.FileInput(
                 attrs={
-                    "id": "comment_image",
-                    "name": "comment_image",
+                    "id": "modal--image",
+                    "name": "modal--image",
                     "type": "file",
                     "accept": "image/jpeg,image/png,image/webp",
                     'maxfilesize': 1097152

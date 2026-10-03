@@ -4,7 +4,15 @@
 
 const modal = document.querySelector("#modal");
 const openModal = document.querySelector(".modal__opener");
-const closeModal = document.querySelector(".modal_close");
+const closeModal = document.querySelector(".modal__close");
+
+const preview = document.querySelector("#image--preview");
+const input = document.querySelector("#modal--image");
+
+const commentContent = document.querySelector("#modal--content");
+const characterCount = document.querySelector("#character--count");
+
+const replyButtons = document.querySelectorAll(".comment--reply-trigger");
 
 openModal.addEventListener("click", () => {
   modal.show();
@@ -80,9 +88,6 @@ if (modal) {
 // Image preview
 // ==========================
 
-const preview = document.querySelector("#image_preview");
-const input = document.querySelector("#comment_image");
-
 input.addEventListener("change", () => {
   const file = input.files[0];
 
@@ -97,19 +102,33 @@ input.addEventListener("change", () => {
 // Comment References
 // ========================
 
-const commentContent = document.querySelector("#comment_content");
-
-const replyButtons = document.querySelectorAll(".reply__button");
 
 replyButtons.forEach((button) => {
     button.addEventListener("click", () => {
-        const posterId = button.dataset.posterId;
+        const postId = button.dataset.postId;
+        const reference = `>>${postId} `;
 
-        const reference = `>>${posterId} `;
+        if (commentContent.value.length + reference.length > 4000) {
+            return;
+        }
 
         commentContent.value += reference;
 
         modal.showModal();
         commentContent.focus();
     });
+});
+
+// ====================
+// Character counter
+// ====================
+
+const MAX_LENGTH = 4000;
+
+commentContent.addEventListener("input", () => {
+    const remaining = MAX_LENGTH - commentContent.value.length;
+
+    characterCount.textContent = `4000 / ${remaining}`;
+
+    characterCount.classList.toggle("limit-warning", remaining <= 200);
 });

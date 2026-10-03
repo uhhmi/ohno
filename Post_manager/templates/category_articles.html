@@ -6,8 +6,15 @@
 <body>
     {% include 'layouts/Nav.html' %}
 
-    <div class="body-1">
-        <h1 id="category__title" style="font-family: monospace; font-size:150%;">{{slug}}</h1>
+    <h1 id="category__title" style="font-family: monospace; font-size:150%; text-align: center;">{{slug}}</h1>
+
+    <div style="margin: 2rem; text-align: center;">
+        <a 
+          href="{% url 'article-create' %}?category={{ slug }}"
+          style="padding: 1rem; font-family: monospace; font-size: 150%;"
+        >
+            Aporta un articulo a {{slug}}. >>>
+        </a>
     </div>
     
     <section class="body-1">

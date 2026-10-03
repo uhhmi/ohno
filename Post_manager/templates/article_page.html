@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="{% static 'styles/Article_Post.css' %}">
     <script src="{% static 'js/modal.js' %}" defer></script>
     <script src="{% static 'js/image_native_size.js' %}" defer></script>
+    <script src="{% static 'js/expand_comment.js' %}" defer></script>
 </head>
 
 <body>
@@ -51,7 +52,7 @@
     {% include "layouts/comment_create.html" with comment=comment_form %}
 
     <div class="footer__comment">
-      <a class="modal__opener" style="text-decoration: underline; cursor: pointer;">Añade un comentario. . .</a>
+        <a class="modal__opener" style="text-decoration: underline; cursor: pointer;">Añade un comentario. . .</a>
     </div>
 </body>
 </html>

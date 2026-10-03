@@ -14,10 +14,9 @@ pre {
     flex-direction: column;
     gap: 1rem; 
     margin: auto;
+    padding: .5rem;
     max-width: 1420px !important;
     width: 95% !important;
-    margin: .5rem;
-    padding: .5rem;
 }
 
 .comment_layout {
@@ -28,7 +27,7 @@ pre {
     margin: auto;
     max-width: 1420px !important;
     width: 100% !important;
-    padding: 1.5rem;
+    padding: 1rem;
     list-style: none;
 }
 
@@ -40,6 +39,7 @@ pre {
 }
 
 .articlePost__articleImg{
+    margin: .2rem;
     width: 100%;
     height: 100%;
     border-radius: 5px;
@@ -48,15 +48,13 @@ pre {
 }
 
 .articlePost__imgContainer.is-expanded {
-    width: auto;
-    height: auto;
+    width: 100%;
+    height: fit-content;
     overflow: visible;
 }
 
 .articlePost__imgContainer.is-expanded .articlePost__articleImg {
-    width: auto;
-    height: auto;
-    object-fit: initial;
+    object-fit: cover;
 }
 
 .articlePost__headSection{
@@ -98,11 +96,18 @@ pre {
     height: 1.5rem;
     border-radius: 50%;
 }
+article:target {
+    background-color: #4D0606;
+}
+
+li:target .comment {
+    background-color: #4D0606;
+}
 
 .comment {
     display: flex;
     flex-direction: column;
-    padding: 1rem;
+    padding: .5rem;
     width: fit-content;
     background: #1a1a1a;
 }
@@ -123,15 +128,13 @@ pre {
 }
 
 .comment--imgContainer.is-expanded {
-    width: auto;
-    height: auto;
+    width: 100%;
+    height: fit-content;
     overflow: visible;
 }
 
 .comment--imgContainer.is-expanded .comment--commentImg {
-    width: auto;
-    height: auto;
-    object-fit: initial;
+    object-fit: cover;
 }
 
 .comment:has(.comment--imgContainer.is-expanded) {
@@ -151,8 +154,39 @@ pre {
 }
 
 .comment--content {
-  font-family: monospace;
-  font-size: 130%;
+    margin: 0 .5rem;
+    padding: 0 .5rem;
+
+    width: 100%;
+    max-width: 80rem;
+
+    font-family: monospace;
+    font-size: 120%;
+
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+
+    line-height: 1.4;
+    max-height: calc(1.4em * 10);
+    overflow: hidden;
+}
+
+.comment--content.is-expanded {
+    max-height: none;
+}
+
+.comment--expand {
+    padding: 1rem .5rem 0 .5rem;
+    text-align: right;
+}
+
+.comment--expand-span {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+
+    color: #FDB773;
+    
+    cursor: pointer;
 }
 
 .comment--post_id-container {
@@ -165,7 +199,9 @@ pre {
   padding: .4rem 0;
   font-size: 120%;
   color: #e45060;
+  text-decoration: underline;
   text-underline-offset: 2px;
+  cursor: pointer;
 }
 
 .comment--reference {
@@ -253,6 +289,14 @@ pre {
 .modal--form button {
   padding: .5rem;
   color: black;
+}
+
+.modal--character__limit {
+  color: #1a1a1a;
+}
+
+.limit-warning {
+    color: #dc3545;
 }
 
 .img__upload {

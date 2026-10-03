@@ -16,7 +16,7 @@
 .arc__imgContainer{
     display: block;
     flex: 1;
-    height: 30rem;
+    height: fit-content;
 }
 
 .arc__articleImg{
