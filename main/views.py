@@ -1,5 +1,7 @@
 from django.views.generic.list import ListView
+
 from Post_manager.models import Article, Categories
+
 
 class HomeView(ListView):
 

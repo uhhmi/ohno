@@ -18,7 +18,7 @@ from django.contrib.auth import get_user_model
 import os
 
 User = get_user_model()
-email = os.getenv("DJANGO_SUPERUSER_EMAIL")
+user = os.getenv("DJANGO_SUPERUSER")
 password = os.getenv("DJANGO_SUPERUSER_PASSWORD")
 
 if email and password:
