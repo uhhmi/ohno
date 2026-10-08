@@ -1,37 +1,10 @@
-# Create your models here.
-# import secrets
-# import time
-
 from django.core.validators import FileExtensionValidator
 from django.db import models
 from django.utils.text import slugify
 
 from .pathfinders import image_path
+from .validators import validate_image_size
 
-
-# def to_base36(number):
-#     chars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-#     result = ""
-
-#     while number:
-#         number, remainder = divmod(number, 36)
-#         result = chars[remainder] + result
-
-#     return result or "0"
-
-
-# def generate_poster_id(prefix):
-#     timestamp = to_base36(int(time.time())).upper()
-#     random_part = secrets.token_hex(3).upper()
-
-#     return f"{prefix}{timestamp}{random_part}"[:12]
-
-# def generate_article_poster_id():
-#     return generate_poster_id("A")
-
-
-# def generate_comment_poster_id():
-#     return generate_poster_id("C")
 
 class Categories(models.Model):
 
@@ -68,7 +41,8 @@ class Article(models.Model):
             FileExtensionValidator(
                 allowed_extensions=["jpg", "jpeg", "png", "webp"], 
                 message="Formato de imagen invalido"
-            )
+            ),
+            validate_image_size
         ]
     )
     article_date = models.DateTimeField(auto_now_add=True, editable=False)
@@ -101,7 +75,8 @@ class Comment(models.Model):
             FileExtensionValidator(
                 allowed_extensions=["jpg", "jpeg", "png", "webp"],
                 message="Formato de imagen invalido"
-            )
+            ),
+            validate_image_size
         ]
     )
 

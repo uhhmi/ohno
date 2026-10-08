@@ -32,7 +32,12 @@
         >
       </label>
 
+      
+      {{comment_form.comment_image.errors}}
+
       {{comment_form.content}}
+
+      {{comment_form.content.errors}}
 
       <span id="character--count" class="modal--character__limit">4000 / 4000</span>
 

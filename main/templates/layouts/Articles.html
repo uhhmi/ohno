@@ -3,7 +3,7 @@
 {% for article in articles %}
    
     <article class="body-1__containerPost">
-        <a href="{% url 'specific-article' article.slug %}" class="body-1__linkContainer">
+        <a href="{% url 'specific-article' article.slug %}" class="body-1__imgContainer">
             <img src='{{article.article_image.url}}' alt="Article Imagen" class="body-1__imgPost">
         </a>
         

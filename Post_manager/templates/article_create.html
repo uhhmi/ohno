@@ -9,6 +9,20 @@
 <body>
     {% include 'layouts/Nav.html' %}
 
+    {% if form.errors %}
+        <ul class="form-errors">
+            {% for field in form %}
+                {% for error in field.errors %}
+                    <li class="form-errors--i">{{ error }}</li>
+                {% endfor %}
+            {% endfor %}
+
+            {% for error in form.non_field_errors %}
+                <li class="form-errors-i">{{ error }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
     <section class="arc">
       <article class="arc__layout">
         <label for="arc__articleImage--input" class="arc__imgContainer">
@@ -23,6 +37,8 @@
         <form method="POST" class="arc__form" enctype="multipart/form-data">
             
             {% csrf_token %}
+
+            {{ form.non_field_errors }}
             <div class="arc__fileInputs">
               {{form.article_image}}
               {{form.category}}
@@ -35,7 +51,5 @@
         </form>
       </article>
     </section>
-  
-    <script src="{% static 'js/image_preview.js' %}"></script>
 </body>
 </html>

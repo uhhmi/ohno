@@ -21,7 +21,7 @@ class ArticleCreationForm(forms.ModelForm):
                 "id": "arc__articleImage--input",
                 'class': 'arc__articleInput arc--img',
                 'accept': 'image/*',
-                'maxfilesize': 1097152
+                'maxfilesize': 4194304
             }),
             'title': forms.TextInput(attrs={
                 'class': 'arc__articleInput arc--title body-1__titlePost',
@@ -65,7 +65,7 @@ class CommentForm (forms.ModelForm):
                     "name": "modal--image",
                     "type": "file",
                     "accept": "image/jpeg,image/png,image/webp",
-                    'maxfilesize': 1097152
+                    'maxfilesize': 4194304
                 }
             )
         }

@@ -102,6 +102,22 @@
     text-align: center;
     width: 250px;
 }
+
+.form-errors {
+    max-width: 1480px !important;
+    width: 100% !important;
+    margin: auto;
+    padding: 2.5rem;
+    text-align: center;
+    list-style: none;
+}
+
+.form-errors--i {
+    font-family: monospace;
+    font-size: 130%;
+    color: #E11A45;
+}
+
 @media (max-width: 1024px){
     .arc__layout{
       width: 90%;

@@ -185,7 +185,7 @@ body{
 	.body-1__imgPost{
 		width: 100%;
 		height: 100%;
-		object-fit: cover;
+		object-fit: contain;
 		border-radius: .5rem;
 	}
 
@@ -272,13 +272,12 @@ body{
 			transform: scale(1.3);
 		}
 
-		.body-1{
-			display: grid;
-			gap: 1rem;
-			grid-template-columns: repeat(3, 1fr);
-			grid-template-rows: auto;
-      place-items: center;
-		}
+		.body-1 {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(auto-fit, 400px);
+        justify-content: center;
+    }
 
     .body-1__containerPost{
       position: relative;
