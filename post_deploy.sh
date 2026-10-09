@@ -20,7 +20,7 @@ import os
 User = get_user_model()
 user = os.getenv("DJANGO_SUPERUSER")
 password = os.getenv("DJANGO_SUPERUSER_PASSWORD")
-email = os.getenv("DJANGO_SUPERUSER_EMAIL)
+email = os.getenv("DJANGO_SUPERUSER_EMAIL")
 
 if user and password:
     if not User.objects.filter(username=user).exists():
