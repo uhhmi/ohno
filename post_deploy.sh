@@ -20,10 +20,11 @@ import os
 User = get_user_model()
 user = os.getenv("DJANGO_SUPERUSER")
 password = os.getenv("DJANGO_SUPERUSER_PASSWORD")
+email = os.getenv("DJANGO_SUPERUSER_EMAIL)
 
-if email and password:
-    if not User.objects.filter(email=email).exists():
-        User.objects.create_superuser(email=email, password=password)
+if user and password:
+    if not User.objects.filter(username=user).exists():
+        User.objects.create_superuser(username=user, email=email, password=password)
         print("✅ Superuser created")
     else:
         print("ℹ️ Superuser already exists")
