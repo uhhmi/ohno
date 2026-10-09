@@ -9,6 +9,7 @@ class HomeView(ListView):
     template_name = 'mainON.html'
     context_object_name = 'articles'
     paginate_by = 9
+    ordering = ["-article_date"]  # noqa: RUF012
 
     def get_queryset(self):
 
