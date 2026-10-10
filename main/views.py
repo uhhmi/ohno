@@ -32,5 +32,5 @@
 from django.http import HttpResponse
 
 
-def home_test(request):
+def HomeView(request):
     return HttpResponse("Homepage works")
