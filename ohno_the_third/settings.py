@@ -45,7 +45,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-MIDDLEWARE.insert(1, 'whitenoise.middleware.WhiteNoiseMiddleware')
+# MIDDLEWARE.insert(1, 'whitenoise.middleware.WhiteNoiseMiddleware')
 
 ROOT_URLCONF = 'ohno_the_third.urls'
 
@@ -128,22 +128,65 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.0/howto/static-files/
 
-STATIC_URL = 'static/'
-STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")
+STATIC_URL = '/static/'
+STATICFILES_DIRS = [
+  BASE_DIR / "static"
+]
+STATIC_ROOT = BASE_DIR / "staticfiles"
+
 # Media files
 
-MEDIA_URL = "/media/"
-MEDIA_ROOT = os.path.join(BASE_DIR, "media")
+if DEBUG:
+
+    MEDIA_URL = "/media/"
+    MEDIA_ROOT = os.path.join(BASE_DIR, "media")
+
+else:
+    MEDIA_ROOT = None
+
+# AWS Storage.    
+
+AWS_S3_SIGNATURE_VERSION = "s3v4"
+
+if DEBUG:
+    STORAGES = {
+        "default": {
+            "BACKEND": "django.core.files.storage.FileSystemStorage",
+        },
+        "staticfiles": {
+            "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+        },
+    }
+
+else:
+
+    STORAGES = {
+        "default": {
+            "BACKEND": "storages.backends.s3.S3Storage",
+            "OPTIONS": {
+                "bucket_name": os.getenv("AWS_STORAGE_BUCKET_NAME"),
+                "endpoint_url": os.getenv("AWS_S3_ENDPOINT_URL"),
+                "region_name": os.getenv("AWS_S3_REGION_NAME"),
+                "querystring_auth": os.getenv("AWS_QUERYSTRING_AUTH", "False") == "True",
+                "querystring_expire": int(os.getenv("AWS_QUERYSTRING_EXPIRE", 3600)),  # noqa: PLW1508
+                "addressing_style": "path",
+            }
+        },
+        # Static files optimization
+        "staticfiles": {
+            "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+        }
+    }
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.0/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-# Production Settings
+# # Production Settings
 
 # Converts http entrance to https (subdomain and preload list on browsers)
-SECURE_HSTS_SECONDS = int(os.getenv("SECURE_HSTS_SECONDS", 0))
+SECURE_HSTS_SECONDS = int(os.getenv("SECURE_HSTS_SECONDS", 0))  # noqa: PLW1508
 SECURE_HSTS_INCLUDE_SUBDOMAINS = True
 SECURE_HSTS_PRELOAD = True
 
@@ -152,26 +195,6 @@ SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 SECURE_SSL_REDIRECT = True
 SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
-
-AWS_S3_SIGNATURE_VERSION = "s3v4"
-
-STORAGES = {
-    "default": {
-        "BACKEND": "storages.backends.s3.S3Storage",
-        "OPTIONS": {
-            "bucket_name": os.getenv("AWS_STORAGE_BUCKET_NAME"),
-            "endpoint_url": os.getenv("AWS_S3_ENDPOINT_URL"),
-            "region_name": os.getenv("AWS_S3_REGION_NAME"),
-            "querystring_auth": os.getenv("AWS_QUERYSTRING_AUTH", "False") == "True",
-            "querystring_expire": int(os.getenv("AWS_QUERYSTRING_EXPIRE", 3600)),
-            "addressing_style": "path",
-        }
-    },
-    # Static files optimization
-    "staticfiles": {
-        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
-    }
-}
 
 # DEBUG ASSERTION
 if DEBUG:

@@ -72,7 +72,7 @@ class TagArticleView(ListView):
     def get_queryset(self) -> QuerySet[Any]:
         category_slug = self.kwargs.get('slug')
         category = get_object_or_404(Categories, slug=category_slug)
-        return Article.objects.filter(category=category)
+        return Article.objects.filter(category=category).order_by("-article_date", "-pk")
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
