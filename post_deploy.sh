@@ -3,15 +3,6 @@
 echo "📦 Applying database migrations . . ."
 python manage.py migrate --noinput
 
-python manage.py shell -c "
-from django.db import connection
-print('Database host:', connection.settings_dict['HOST'])
-print('Database name:', connection.settings_dict['NAME'])
-with connection.cursor() as cursor:
-    cursor.execute('SELECT current_database(), current_user')
-    print('Connected to:', cursor.fetchone())
-"
-
 # --- Collect static files ---
 echo "🗂️ Collecting static files"
 python manage.py collectstatic --noinput

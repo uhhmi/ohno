@@ -22,7 +22,7 @@ class HomeView(ListView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
 
-        categories_list = Categories.objects.order_by('?')[:10]
+        categories_list = Categories.objects.all()
         if categories_list:
             context['categories_list'] = categories_list
 
