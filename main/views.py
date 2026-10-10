@@ -9,11 +9,13 @@ class HomeView(ListView):
     template_name = 'mainON.html'
     context_object_name = 'articles'
     paginate_by = 9
-    ordering = ["-article_date"]  # noqa: RUF012
 
     def get_queryset(self):
-
-        articles = Article.objects.filter(published=True)
+        articles = (
+            Article.objects
+                .filter(published=True)
+                .order_by("-article_date", "-pk")
+        )
         return articles
 
     def get_context_data(self, **kwargs):
