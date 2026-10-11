@@ -17,7 +17,7 @@
     <article id="{{article.post_id}}" class="articlePost">
      
         {% if article.article_image != 'null' and article.article_image.url|length >= 1 %}
-            <div style="display:flex; flex-direction: column;">
+            <div class="articlePost__imageSection">
               <div class="articlePost__imgContainer">
                   <img src="{{article.article_image.url}}" alt="Image for {{article.title}}" class="articlePost__articleImg">
               </div>  
