@@ -336,6 +336,12 @@ li:target .comment {
     margin: 0.2rem;
 }
 
+.urls--truncate {
+    text-align: center;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
 @media ( min-width: 620px ) {
   .modal {
     width: 460px;

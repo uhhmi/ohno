@@ -11,7 +11,7 @@
       <div class="comment--text_section">
           <div class="comment--text_section-info">
               {% if comment.comment_image != null and  comment.comment_image.url|length >= 1 %}
-                  <a href="{{comment.comment_image.url}}">{{comment.comment_image.url}}</a>
+                  <a href="{{comment.comment_image.url}}" class="urls--truncate">{{comment.comment_image.url}}</a>
               {% endif %}
 
               <div class="comment--post_id-container">
