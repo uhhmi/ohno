@@ -36,7 +36,6 @@ pre {
     flex-direction: column;
     max-width: 100%;
     min-width: 0;
-
 }
 
 .articlePost__imgContainer{
@@ -153,6 +152,7 @@ li:target .comment {
     display: flex;
     flex-direction: column;
     margin: .5rem;
+    max-width: 100%;
 }
 
 .comment--text_section-info {
@@ -377,6 +377,10 @@ li:target .comment {
       flex-direction: row;
   }
 
+  .comment__imageURL {
+      max-width: 10;
+  }
+
   .articlePost:has(.articlePost__imgContainer.is-expanded) {
       flex-direction: column;
   }
@@ -385,4 +389,9 @@ li:target .comment {
       width: 25rem;
       height: 25rem;
   }
+
+  .articlePost__imageURL {
+      max-width: 25rem;
+  }
+
 }
